@@ -1,45 +1,52 @@
 ---
+import '@fontsource/abril-fatface/latin-400.css';
+import '@fontsource-variable/montserrat';
+import '@fontsource/silkscreen/latin-400.css';
+import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Polaroid from '../components/Polaroid.astro';
 
-interface Props { title: string; next?: { path: string; label: string }; jumps?: { id: string; label: string }[] }
-const { title, next, jumps = [] } = Astro.props;
+interface Props {
+  title: string;
+  next?: { path: string; label: string };
+  jumps?: { id: string; label: string }[];
+  /** The page draws its own title block (Home). */
+  home?: boolean;
+  /** One polaroid beside the title; an empty string means drawing only. */
+  photo?: string;
+}
+const { title, next, jumps = [], home = false, photo } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14301f" />
     <title>{title === 'Kampung Kiding' ? title : `${title} | Kampung Kiding`}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
-    <main id="main" tabindex="-1">
-      <h1>{title}</h1>
-      {jumps.length > 0 && (
-        <nav aria-labelledby="on-this-page">
-          <p id="on-this-page"><strong>On this page</strong></p>
-          <ul>{jumps.map((j) => <li><a href={`#${j.id}`}>{j.label}</a></li>)}</ul>
-        </nav>
+    <main id="main" tabindex="-1" class={home ? 'home' : undefined}>
+      {!home && (
+        <div class={photo !== undefined ? 'opening' : undefined}>
+          <div>
+            <h1>{title}</h1>
+            {jumps.length > 0 && (
+              <nav class="jumps" aria-labelledby="on-this-page">
+                <p id="on-this-page">On this page</p>
+                <ul>{jumps.map((j) => <li><a href={`#${j.id}`}>{j.label}</a></li>)}</ul>
+              </nav>
+            )}
+          </div>
+          {photo !== undefined && <Polaroid need={photo || undefined} />}
+        </div>
       )}
       <slot />
-      {next && <p class="next"><a href={next.path}>Next: {next.label}</a></p>}
+      {next && <p class="next"><a class="button" href={next.path}>Next: {next.label}</a></p>}
     </main>
     <Footer />
   </body>
 </html>
-
-<style is:global>
-  /* Function only. The design comes in the next phase. */
-  .skip { position: absolute; left: -999em; }
-  .skip:focus { position: static; }
-  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid; }
-  [aria-current="page"] { font-weight: bold; }
-  h2, h3 { scroll-margin-top: 5rem; }
-  table { border-collapse: collapse; overflow-wrap: normal; }
-  td a[href^="tel:"] { white-space: nowrap; }
-  th, td { border: 1px solid; padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
-  .scroll { overflow-x: auto; }
-  body { overflow-wrap: anywhere; }
-</style>

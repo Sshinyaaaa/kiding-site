@@ -1,0 +1,24 @@
+---
+// Hand-drawn trail stickers. The icon is decoration; the text carries the fact.
+interface Props { kind: 'difficulty' | 'guide' | 'cost'; label: string; value: string }
+const { kind, label, value } = Astro.props;
+---
+<li class={`badge ${kind}`}>
+  <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" stroke="#1c261f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    {kind === 'difficulty' && (<>
+      <path d="M24 3 45 24 24 45 3 24Z" fill="#d9bd84" />
+      <path d="M11 31 20 17l5 8 4-5 8 11Z" fill="#1f4a36" />
+    </>)}
+    {kind === 'guide' && (<>
+      <circle cx="24" cy="24" r="21" fill="#f6f7f2" />
+      <path d="M31 13 27 27 17 35l4-14Z" fill="#ab2a1f" />
+      <circle cx="24" cy="24" r="2.5" fill="#f6f7f2" />
+    </>)}
+    {kind === 'cost' && (<>
+      <path d="M5 8h20l19 19-17 17L5 22Z" fill="#efe3c6" />
+      <circle cx="14" cy="17" r="3.5" fill="#f6f7f2" />
+      <path d="m22 30 8-8m-4 12 8-8" fill="none" />
+    </>)}
+  </svg>
+  <span><b>{label}</b>{value}</span>
+</li>

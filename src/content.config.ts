@@ -20,6 +20,8 @@ export const collections = {
       difficulty: z.string(),
       time: z.string(),
       distance: z.string(),
+      distanceLabel: z.string().optional(),
+      height: z.string().optional(),
       cost: z.string(),
       guide: z.string(),
       best: z.string(),

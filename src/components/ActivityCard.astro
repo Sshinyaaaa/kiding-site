@@ -1,18 +1,25 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+import Sticker from './Sticker.astro';
 import TipBox from './TipBox.astro';
 
 const { entry } = Astro.props as { entry: CollectionEntry<'activities'> };
 const d = entry.data;
 const { Content } = await render(entry);
 const rows = [
-  ['Difficulty', d.difficulty], ['Time', d.time], ['Distance', d.distance],
-  ['Cost', d.cost], ['Guide needed', d.guide], ['Best time', d.best],
-];
+  ['Time', d.time], [d.distanceLabel ?? 'Distance', d.distance],
+  ['Campsite height', d.height], ['Best time', d.best],
+].filter(([, value]) => value);
 ---
-<article>
+<article class="activity">
+  <p class="tiny" aria-hidden="true">No. {String(d.order).padStart(2, '0')}</p>
   <h2 id={entry.id}>{d.title}</h2>
-  <dl>{rows.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl>
+  <ul class="badges">
+    <Sticker kind="difficulty" label="Difficulty" value={d.difficulty} />
+    <Sticker kind="guide" label="Guide needed" value={d.guide} />
+    <Sticker kind="cost" label="Cost" value={d.cost} />
+  </ul>
+  <dl class="pairs">{rows.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl>
   <Content />
   <TipBox>{d.tip}</TipBox>
 </article>

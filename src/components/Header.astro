@@ -2,8 +2,8 @@
 import { menu, url } from '../lib/site';
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 ---
-<header>
-  <p><a href={url()}>Kampung Kiding</a></p>
+<header class="site-header">
+  <p class="brand"><a href={url()}>Kampung Kiding</a></p>
   <button type="button" id="menu-button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
   <nav id="site-menu" aria-label="Main">
     <ul>
@@ -18,7 +18,7 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
   // Without JavaScript the menu stays visible.
   const button = document.querySelector<HTMLButtonElement>('#menu-button')!;
   const nav = document.querySelector<HTMLElement>('#site-menu')!;
-  const narrow = window.matchMedia('(max-width: 40rem)');
+  const narrow = window.matchMedia('(max-width: 56rem)');
   const set = (open: boolean) => {
     button.setAttribute('aria-expanded', String(open));
     nav.hidden = narrow.matches && !open;

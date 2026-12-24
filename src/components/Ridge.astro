@@ -1,0 +1,13 @@
+---
+// Own flat drawing of ridges above cloud. A stand-in until real photos arrive.
+// `band` is the wide strip along the bottom of the Home page.
+const { band = false } = Astro.props as { band?: boolean };
+---
+<svg viewBox={band ? '0 90 400 210' : '0 0 400 300'} preserveAspectRatio={band ? 'none' : 'xMidYMax slice'} aria-hidden="true" focusable="false">
+  <rect width="400" height="300" fill="#1f4a36" />
+  {!band && <circle cx="318" cy="62" r="26" fill="#d9bd84" />}
+  <path d="M0 190 60 140 105 172 175 112 238 168 292 134 400 196V300H0Z" fill="#3d6b4c" />
+  <path d="M-10 205q30-16 62-4 20-24 58-10 28-14 52 6 34-8 50 14H-10ZM214 196q22-20 52-8 24-22 60-8 30-10 52 10 24 0 34 14H214Z" fill="#f6f7f2" />
+  <path d="M0 232 72 204 140 236 232 198 310 240 360 222 400 236V300H0Z" fill="#2c5a40" />
+  <path d="M0 268 90 246 170 272 268 250 340 276 400 262V300H0Z" fill="#14301f" />
+</svg>
