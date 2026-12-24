@@ -4,6 +4,8 @@ title: "Ayam pansuh"
 term: "Ayam pansuh"
 ---
 
-[WRITE: Ayam pansuh | 80 to 120 words | chicken cooked in bamboo; recorded Bidayuh name syok tanok darum bu-uruk; cover what it is, ingredients, how it is made, why it matters | PLAN.md 4.3]
-
-[CHECK: ingredients, method and meaning | homestay hosts]
+- Chicken cooked in bamboo
+- Recorded Bidayuh name: *syok tanok darum bu-uruk*
+- Common Sarawak version uses lemongrass and tapioca leaf; Kiding's may differ
+- On the homestay dinner menu
+- Visitors can cook it with their hosts

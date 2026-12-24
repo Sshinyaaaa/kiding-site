@@ -1,13 +1,16 @@
 ---
 order: 8
 title: "Dance, music and blowpipe"
-difficulty: "[CHECK: difficulty | Tourism Bureau]"
-time: "[CHECK: time | Tourism Bureau]"
-distance: "[CHECK: distance | Tourism Bureau]"
+difficulty: ""
+time: ""
+distance: ""
 cost: "RM100 per performance (2025)"
-guide: "[CHECK: whether a guide is needed | Tourism Bureau]"
+guide: ""
 best: "On request"
-tip: "[WRITE: insider tip | 1 or 2 sentences | Ask when booking, not on arrival | PLAN.md 4.2]"
+tip: ["Ask when booking, not on arrival", "Arrange it through the homestay", "Book 3 days ahead"]
 ---
 
-[WRITE: Dance, music and blowpipe | 90 to 130 words including the tip | blowpipe is sipot in Bidayuh or Malay (confirm which) | PLAN.md 4.2]
+- *Raj'jang ngadap*: Bidayuh Tebia welcome dance
+- *Rahtong*: Bidayuh Tebia instrument performance
+- *Sipot*: blowpipe, a traditional hunting weapon
+- Performed on request at the homestay

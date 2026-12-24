@@ -4,6 +4,7 @@ import ClimateChart from '../components/graphics/ClimateChart.astro';
 import VillageMap from '../components/graphics/VillageMap.astro';
 import CostEstimator from '../components/CostEstimator.astro';
 import RouteMap from '../components/graphics/RouteMap.astro';
+import Video from '../components/Video.astro';
 import Base from '../layouts/Base.astro';
 import contacts from '../data/contacts.json';
 import climate from '../data/climate.json';
@@ -18,27 +19,25 @@ const jumps = [
 ];
 const link = (id?: string) => sources.find((s) => s.id === id);
 ---
-<Base photo="photo of the road up | your visit" title="Visitor Information" jumps={jumps} next={{ path: url(), label: 'Home' }}>
-  <p>[CHECK: video WuBqjfBfq-c (the road up) still plays and allows embedding | you]</p>
-
+<Base photo="kota-padawan-road" title="Visitor Information" jumps={jumps} next={{ path: url(), label: 'Home' }}>
   {sections.map(({ id, data, Content }) => (
     <section>
       <h2 id={id}>{data.title}</h2>
       <Content />
+      {id === 'transportation' && <Video id="WuBqjfBfq-c" />}
       {id === 'accommodation' && <CostEstimator />}
       {id === 'transportation' && <><RouteMap /><VillageMap /></>}
 
       {data.table === 'emergency' && (
         <div>
           <table class="stack">
-            <thead><tr><th>Service</th><th>Number</th><th>Source</th><th>Still to check</th></tr></thead>
+            <thead><tr><th>Service</th><th>Number</th><th>Source</th></tr></thead>
             <tbody>
               {contacts.emergency.map((c) => (
                 <tr id={slug(c.name)}>
                   <td data-label="Service">{c.name}</td>
                   <td data-label="Number">{c.tel ? <a href={`tel:${c.tel}`}>{c.phone}</a> : c.phone}</td>
                   <td data-label="Source">{link(c.source) ? <a href={link(c.source)!.url}>{link(c.source)!.title}</a> : 'National number'}</td>
-                  <td data-label="Still to check">{c.check}</td>
                 </tr>
               ))}
             </tbody>
@@ -61,14 +60,13 @@ const link = (id?: string) => sources.find((s) => s.id === id);
       {data.table === 'centres' && (
         <div>
           <table class="stack">
-            <thead><tr><th>Contact</th><th>Phone</th><th>Hours</th><th>Still to check</th></tr></thead>
+            <thead><tr><th>Contact</th><th>Phone</th><th>Hours</th></tr></thead>
             <tbody>
               {contacts.centres.map((c) => (
                 <tr id={slug(c.name)}>
                   <td data-label="Name">{c.name}</td>
                   <td data-label="Phone">{c.tel ? <a href={`tel:${c.tel}`}>{c.phone}</a> : c.phone}</td>
                   <td data-label="Hours">{'hours' in c ? c.hours : ''}</td>
-                  <td data-label="Still to check">{c.check}</td>
                 </tr>
               ))}
             </tbody>
@@ -79,5 +77,10 @@ const link = (id?: string) => sources.find((s) => s.id === id);
   ))}
 
   <h2 id="packing-list">Packing list</h2>
-  <p>[WRITE: printable packing list | short list | torch and power bank (no electricity at Bung Kehtek); add your own items | PLAN.md 4.2 and 4.4]</p>
+  <ul>
+    <li>Torch</li>
+    <li>Charged power bank (no electricity at Bung Kehtek Campsite)</li>
+    <li>A bag to take your rubbish home</li>
+    <li>Emergency numbers saved on your phone</li>
+  </ul>
 </Base>

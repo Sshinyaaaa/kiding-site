@@ -4,4 +4,6 @@ title: "Tourist information centres"
 table: "centres"
 ---
 
-[WRITE: who to contact | 1 or 2 sentences | the Tourism Bureau is the first contact for everything | PLAN.md 4.4]
+- Kampung Kiding Tourism Bureau: first contact for everything
+- Books Gareg Waterfall and Darud Manung
+- Book 3 days ahead

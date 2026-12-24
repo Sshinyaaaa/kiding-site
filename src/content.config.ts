@@ -8,8 +8,8 @@ export const collections = {
   pages: defineCollection({
     loader: md('pages'),
     schema: z.object({
-      hook: z.string().optional(),
-      reasons: z.array(z.object({ page: z.string(), label: z.string(), text: z.string() })).optional(),
+      hook: z.array(z.string()).optional(),
+      reasons: z.array(z.object({ page: z.string(), label: z.string(), text: z.array(z.string()) })).optional(),
     }),
   }),
   activities: defineCollection({
@@ -27,7 +27,7 @@ export const collections = {
       cost: z.string(),
       guide: z.string(),
       best: z.string(),
-      tip: z.string(),
+      tip: z.array(z.string()),
     }),
   }),
   dishes: defineCollection({

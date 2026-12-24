@@ -1,0 +1,6 @@
+---
+import { item } from '../lib/media';
+const m = item(Astro.props.id as string);
+---
+<span class="photo-caption">{m.caption}</span>
+<span class="credit">Photo: <a href={m.sourceUrl}>{m.creator}</a>, <a href={m.licenceUrl}>{m.licence}</a></span>

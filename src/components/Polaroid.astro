@@ -1,11 +1,13 @@
 ---
 import Ridge from './Ridge.astro';
+import Photo from './Photo.astro';
+import PhotoCredit from './PhotoCredit.astro';
 
-// Without src it shows the drawing and, if given, a slot for the photo and caption.
-interface Props { src?: string; alt?: string; need?: string; tilt?: number }
-const { src, alt = '', need, tilt = 2 } = Astro.props;
+// Without a photo it shows the drawing.
+interface Props { photo?: string; tilt?: number }
+const { photo, tilt = 2 } = Astro.props;
 ---
 <figure class="polaroid" style={`--tilt:${tilt}deg`}>
-  {src ? <img src={src} alt={alt} /> : <Ridge />}
-  {(need || Astro.slots.has('default')) && <figcaption><slot />{need && <p>[CHECK: {need}]</p>}</figcaption>}
+  {photo ? <Photo id={photo} sizes="(min-width: 700px) 360px, 90vw" /> : <Ridge />}
+  {photo && <figcaption><PhotoCredit id={photo} /></figcaption>}
 </figure>

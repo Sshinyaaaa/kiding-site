@@ -84,8 +84,20 @@
     }
   ],
   "notes": {
-    "driest": "[WRITE: travel note for the driest months | 1 sentence | June to August have the least rain in Kuching | PLAN.md 4.4]",
-    "wettest": "[WRITE: travel note for the wettest months | 1 sentence | December to February have the most rain; trails can be muddy and rivers high | PLAN.md 4.4]",
-    "between": "[WRITE: travel note for the other months | 1 sentence | rain is between the driest and wettest months | PLAN.md 4.4]"
+    "driest": [
+      "Least rain in Kuching: 189 to 220 mm a month",
+      "July is the lowest",
+      "17 to 19 rainy days a month"
+    ],
+    "wettest": [
+      "Most rain in Kuching: 493 to 696 mm a month",
+      "24 to 30 rainy days a month",
+      "Trails can be muddy and rivers high"
+    ],
+    "between": [
+      "240 to 356 mm of rain a month",
+      "19 to 28 rainy days a month",
+      "Figures are for Kuching; Kiding is higher and cooler"
+    ]
   }
 }

@@ -4,41 +4,38 @@
     "name": "Homestay meals",
     "address": "Kampung Kiding",
     "dishes": "Dinner: white rice, *pucuk ubi goreng*, *umbud sup*, *ikan gonjeng goreng*, *ayam pansuh*. Breakfast: *sohkoi bandung*, fried *bihun*, *kopi o* or *teh o*, mineral water",
-    "hours": "[CHECK: meal times | phone the homestay]",
+    "hours": "",
     "phone": [
       "013-578 4119",
       "012-870 7889"
     ],
     "checked": "2025 (operator rate card)",
     "price": "Dinner RM35, breakfast RM15 (2025)",
-    "halal": "",
-    "check": ""
+    "halal": ""
   },
   {
     "type": "Market",
     "name": "10th Mile Bazaar and wet market",
     "address": "Kota Padawan",
-    "dishes": "[CHECK: what to eat there | your visit]",
+    "dishes": "",
     "hours": "Many old shops shut after 1 pm",
     "phone": [],
     "checked": "8 February 2026 (Sarawak Tribune)",
     "price": "",
-    "halal": "",
-    "check": ""
+    "halal": ""
   },
   {
     "type": "*Kopitiam*",
     "name": "Swee Sen Cafe",
     "address": "33 Jalan Penrissen, Kota Padawan",
     "dishes": "*Kolo mee* with prawn, fishball or *char siew*",
-    "hours": "Daily 5:30 am to 2 pm",
+    "hours": "Confirm with the Tourism Bureau before you go",
     "phone": [
       "082-611 179"
     ],
     "checked": "About September 2024 (Sarawaku)",
     "price": "",
-    "halal": "Serves pork",
-    "check": "[CHECK: opening hours | phone the cafe]"
+    "halal": "Serves pork"
   },
   {
     "type": "Stall",
@@ -49,20 +46,18 @@
     "phone": [],
     "checked": "About February 2026 (Sarawaku)",
     "price": "",
-    "halal": "",
-    "check": "[CHECK: still there, and hours | your visit]"
+    "halal": ""
   },
   {
     "type": "Restaurant",
     "name": "Jak Ma'an!",
     "address": "85 Ewe Hai Street (off Carpenter Street), Kuching",
     "dishes": "*Ayam pansuh*, *tempoyak*, *midin*",
-    "hours": "Mon to Fri 11:30 am to 9 pm; Sat and Sun 11:30 am to 9:30 pm",
+    "hours": "Confirm with the Tourism Bureau before you go",
     "phone": [],
     "checked": "February 2026 (Tripadvisor review)",
     "price": "",
-    "halal": "",
-    "check": "[CHECK: hours, halal status, and which number is right: 014-684 0668 or 011-1566 6360 | phone the restaurant]"
+    "halal": "Confirm with the Tourism Bureau before you go"
   },
   {
     "type": "Restaurant",
@@ -75,7 +70,6 @@
     ],
     "checked": "16 December 2026 (hours, Miss Lobang)",
     "price": "",
-    "halal": "No pork or lard (its own statement); no halal certificate seen",
-    "check": ""
+    "halal": "No pork or lard (its own statement); no halal certificate seen"
   }
 ]

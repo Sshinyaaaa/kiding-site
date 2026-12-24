@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { item } from '../lib/media';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
+interface Props { id: string; sizes: string; eager?: boolean }
+const { id, sizes, eager } = Astro.props;
+const m = item(id);
+const file = files[`../assets/photos/${m.file}`];
+if (!file) throw new Error(`No file for ${id}`);
+---
+<Image src={file.default} alt={m.alt} widths={[400, 800, 1200, file.default.width].filter((w, i, a) => w <= file.default.width && a.indexOf(w) === i)} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />

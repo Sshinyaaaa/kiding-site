@@ -2,13 +2,16 @@
 order: 7
 title: "Old village path"
 day: "half"
-difficulty: "[CHECK: difficulty | Tourism Bureau]"
+difficulty: ""
 time: "1.5 to 2 hours"
 distance: "3 km"
-cost: "[CHECK: cost | Tourism Bureau]"
+cost: "Confirm with the Tourism Bureau before you go"
 guide: "Yes, a local guide is required"
-best: "[CHECK: best time | Tourism Bureau]"
-tip: "[WRITE: insider tip | 1 or 2 sentences | Name of \"Singapore Waterfall\": Singaporean students helped villagers clean it up | PLAN.md 4.2]"
+best: ""
+tip: ["Why the name: Singaporean students helped villagers clean up the fall", "Still walkable", "Go with a local guide"]
 ---
 
-[WRITE: Old village path | 90 to 130 words including the tip | bamboo bridges; passes "Singapore Waterfall" | PLAN.md 4.2]
+- The way in before the 2014 road, from the foot of the hill
+- Many bamboo bridges
+- A paddy field partway up
+- Passes "Singapore Waterfall", a small fall

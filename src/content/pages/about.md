@@ -3,20 +3,40 @@
 
 ## Geography
 
-[WRITE: geography | ~90 words | Ulu Padawan, near the Kalimantan border; about 440 m up; about 51 km from Kuching International Airport; views over the Padawan ranges, often above the cloud | PLAN.md 4.1]
+- Ulu Padawan, Kuching Division, near the Sarawak–Kalimantan border
+- About 440 m up
+- About 51 km from Kuching International Airport
+- Village lookout over the Padawan ranges, often above the cloud
+- Best views at sunrise and sunset
 
 ## History
 
-[WRITE: history | ~120 words | Bidayuh Tebia village, seen as an old centre of the Tebia area; one account: longhouses at Mount Kiding from the 1840s in seven kupo (sub-villages); another: people came from Kampung Dado in the 16th century (present both as accounts); until 2014 the only way in was a 3 km jungle path, and children boarded at the foot of the hill for school | PLAN.md 4.1]
+- Bidayuh Tebia village, regarded as an old centre of the Tebia area
+- One account says: longhouses at Mount Kiding from the 1840s, in seven *kupo* (sub-villages)
+- Another says: people came from Kampung Dado and have lived at Kiding since the 16th century
+- Until 2014 the only way in was a 3 km jungle path
+- Children boarded at the foot of the hill for school
+- Volunteers built a road in 2014
 
 ## Culture
 
-[WRITE: culture | ~120 words | mostly Christian today, with an Anglican chapel; 2014 Gawai offerings to the kamang (spirits) of Mount Menuang, led by a ritual elder thought to be the last who could; raj'jang ngadap welcome dance; rahtong music; UNIMAS recorded 35 medicinal plants in use; pakak (Litsea cubeba) became the LitSara product line | PLAN.md 4.1]
+- Mostly Christian today, with an Anglican chapel
+- 2014 Gawai (harvest festival): offerings to the *kamang* (spirits) of Mount Menuang
+- The ritual elder who led it was thought to be the last who could
+- *Raj'jang ngadap* (welcome dance) and *rahtong* (music performance)
+- UNIMAS recorded 35 medicinal plants in use
+- *Pakak* (*Litsea cubeba*), used to flavour food, became the LitSara product line
 
 ## Attractions
 
-[WRITE: attractions | ~100 words | Gareg, Tanju and Janam waterfalls; Darud Manung summit; sunrise lookout; bamboo bridges | PLAN.md 4.1]
+- Gareg, Tanju and Janam waterfalls
+- Darud Manung summit
+- Sunrise lookout
+- Bamboo bridges
 
 ## Accommodation
 
-[WRITE: accommodation | ~70 words | Kampung Kiding Homestay; Bung Kehtek Campsite; guided stays through Backyard Tour | PLAN.md 4.1]
+- Kampung Kiding Homestay, for 2 to 32 people
+- Bung Kehtek Campsite: up to 4 small tents, no electricity
+- Guided stays through Backyard Tour
+- Book 3 days ahead

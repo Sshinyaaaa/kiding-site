@@ -2,23 +2,27 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Polaroid from '../components/Polaroid.astro';
-import Ridge from '../components/Ridge.astro';
+import Photo from '../components/Photo.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import Video from '../components/Video.astro';
+import Terms from '../components/Terms.astro';
 import contacts from '../data/contacts.json';
 import { url } from '../lib/site';
 
 const home = (await getEntry('pages', 'home'))!.data;
 const bureau = contacts.centres[0];
 const tilts = [-3, 2.5, -1.5];
+const photos = ['annah-rais-bridge', 'manuk-pansuh', 'bidayuh-baruk'];
 ---
 <Base title="Kampung Kiding" home next={{ path: url('about/'), label: 'About the Destination' }}>
-  <div class="hero">
-    <Ridge band />
+  <div class="hero has-photo">
+    <Photo id="annah-rais-river" sizes="100vw" eager />
     <div class="hero-text">
       <h1>Kampung Kiding</h1>
-      <p class="hook">{home.hook}</p>
+      <ul class="hook">{home.hook!.map((t) => <li>{t}</li>)}</ul>
       <p><a class="button" href={url('visitor-information/')}>Plan your visit</a></p>
-      <p>[CHECK: full-width photo of Kiding, with written permission | Kampung Kiding Tourism Bureau, or your own]</p>
     </div>
+    <p class="hero-credit"><PhotoCredit id="annah-rais-river" /></p>
   </div>
 
   <ul class="facts" aria-label="Kiding at a glance">
@@ -31,9 +35,9 @@ const tilts = [-3, 2.5, -1.5];
   <ul class="tiles">
     {home.reasons!.map((r, i) => (
       <li>
-        <Polaroid tilt={tilts[i]} need={`photo for ${r.label} | your visit`} />
+        <Polaroid tilt={tilts[i]} photo={photos[i]} />
         <h3><a href={url(r.page)}>{r.label}</a></h3>
-        <p>{r.text}</p>
+        <ul class="notes">{r.text.map((t) => <li><Terms text={t} /></li>)}</ul>
       </li>
     ))}
   </ul>
@@ -50,7 +54,7 @@ const tilts = [-3, 2.5, -1.5];
     </section>
     <section>
       <h2>Video</h2>
-      <p>[CHECK: video keLGkPkg6Gg (Kampung Kiding and Gareg Waterfall) still plays and allows embedding | you]</p>
+      <Video id="keLGkPkg6Gg" />
     </section>
   </div>
 </Base>

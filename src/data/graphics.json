@@ -8,7 +8,11 @@
       "road-upgrade",
       "bazaar"
     ],
-    "caption": "[WRITE: caption for the route map | 1 sentence | turn at Kampung Abang; the last road is steep and narrow | PLAN.md 4.4]"
+    "caption": [
+      "Turn off Jalan Puncak Borneo at Kampung Abang",
+      "The last road is steep and one lane",
+      "Allow 1.5 to 2 hours from Kuching"
+    ]
   },
   {
     "id": "climate-chart",
@@ -16,7 +20,11 @@
     "sources": [
       "climate"
     ],
-    "caption": "[WRITE: caption for the climate chart | 1 sentence | Kuching averages; driest June to August, wettest December to February | PLAN.md 4.4]"
+    "caption": [
+      "Kuching monthly averages",
+      "Driest June to August",
+      "Wettest December to February"
+    ]
   },
   {
     "id": "bamboo",
@@ -26,7 +34,11 @@
       "homestay",
       "malaysia4u"
     ],
-    "caption": "[WRITE: caption for the bamboo cutaway | 1 sentence | chicken is cooked inside bamboo; visitors can cook it with their hosts | PLAN.md 4.3]"
+    "caption": [
+      "Chicken cooks inside the bamboo",
+      "Visitors can cook it with their hosts",
+      "Common Sarawak ingredients shown; Kiding's may differ"
+    ]
   },
   {
     "id": "hike-comparison",
@@ -40,13 +52,21 @@
       "campsite",
       "wilson-2015"
     ],
-    "caption": "[WRITE: caption for the hike comparison | 1 sentence | help a visitor choose a walk; sources differ, so check with the Bureau | your own]"
+    "caption": [
+      "Six walks side by side",
+      "Ranges where sources differ",
+      "Unknown figures: ask the Bureau"
+    ]
   },
   {
     "id": "icons",
     "title": "Key to the trail icons",
     "sources": [],
-    "caption": "[WRITE: caption for the icon key | 1 sentence | what the icons on this page mean | your own]"
+    "caption": [
+      "Peaks show difficulty",
+      "Compass: guide; price tag: cost",
+      "Calendar: best time"
+    ]
   },
   {
     "id": "village-map",
@@ -54,7 +74,11 @@
     "sources": [
       "unimas"
     ],
-    "caption": "[WRITE: caption for the map | 1 sentence | the village, near the Kalimantan border | PLAN.md 4.1]",
+    "caption": [
+      "Ulu Padawan, near the Kalimantan border",
+      "About 440 m up",
+      "About 51 km from Kuching International Airport"
+    ],
     "extra": "Map tiles © OpenStreetMap contributors"
   }
 ]

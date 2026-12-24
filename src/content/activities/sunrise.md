@@ -1,13 +1,15 @@
 ---
 order: 5
 title: "Sunrise above the clouds"
-difficulty: "[CHECK: difficulty | Tourism Bureau]"
-time: "[CHECK: time | Tourism Bureau]"
-distance: "[CHECK: distance | Tourism Bureau]"
-cost: "[CHECK: cost | Tourism Bureau]"
-guide: "[CHECK: whether a guide is needed | Tourism Bureau]"
+difficulty: ""
+time: ""
+distance: ""
+cost: "Confirm with the Tourism Bureau before you go"
+guide: ""
 best: "Sunrise and sunset"
-tip: "[WRITE: insider tip | 1 or 2 sentences | Stay overnight; day visitors miss it | PLAN.md 4.2]"
+tip: ["Stay overnight: day visitors miss it", "Homestay or Bung Kehtek Campsite", "Book 3 days ahead"]
 ---
 
-[WRITE: Sunrise above the clouds | 90 to 130 words including the tip | village lookout | PLAN.md 4.2]
+- Village lookout
+- Views over the Padawan ranges and a sea of cloud
+- Best at sunrise and sunset

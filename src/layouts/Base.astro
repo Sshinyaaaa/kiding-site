@@ -14,7 +14,7 @@ interface Props {
   jumps?: { id: string; label: string }[];
   /** The page draws its own title block (Home). */
   home?: boolean;
-  /** One polaroid beside the title; an empty string means drawing only. */
+  /** media.json id for the polaroid beside the title; an empty string means drawing only. */
   photo?: string;
 }
 const { title, next, jumps = [], home = false, photo } = Astro.props;
@@ -43,7 +43,7 @@ const { title, next, jumps = [], home = false, photo } = Astro.props;
               </nav>
             )}
           </div>
-          {photo !== undefined && <Polaroid need={photo || undefined} />}
+          {photo !== undefined && <Polaroid photo={photo || undefined} />}
         </div>
       )}
       <slot />

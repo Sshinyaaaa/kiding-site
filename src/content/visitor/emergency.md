@@ -4,4 +4,6 @@ title: "Emergency numbers"
 table: "emergency"
 ---
 
-[WRITE: staying safe | 2 sentences | signal may be weak, so save numbers offline and tell the homestay your hiking plan | PLAN.md 4.4]
+- Mobile signal may be weak
+- Save these numbers offline
+- Tell the homestay your hiking plan

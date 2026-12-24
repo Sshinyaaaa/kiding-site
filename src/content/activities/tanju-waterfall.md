@@ -6,10 +6,12 @@ day: "full"
 difficulty: "Hard; not for beginners"
 time: "2 hours 15 minutes to 3.5 hours"
 distance: "5 to 7.5 km one way"
-cost: "[CHECK: cost; minimum 5 people | Tourism Bureau]"
+cost: "Confirm with the Tourism Bureau before you go"
 guide: "Yes, a local guide is required"
-best: "[CHECK: best time | Tourism Bureau]"
-tip: "[WRITE: insider tip | 1 or 2 sentences | Not for beginners | PLAN.md 4.2]"
+best: ""
+tip: ["Not for beginners", "Gather a group of at least 5", "A local guide is required"]
 ---
 
-[WRITE: Tanju Waterfall | 90 to 130 words including the tip | a long hike; minimum 5 people | PLAN.md 4.2]
+- One of the three main waterfalls
+- A long walk: 5 to 7.5 km one way
+- Minimum 5 people

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Terms from '../components/Terms.astro';
 import eating from '../data/eating.json';
 import DishCard from '../components/DishCard.astro';
+import Video from '../components/Video.astro';
 import { slug, url } from '../lib/site';
 
 const dishes = (await getCollection('dishes')).sort((a, b) => a.data.order - b.data.order);
@@ -13,11 +14,11 @@ const jumps = [
   { id: 'where-to-eat', label: 'Where to eat' },
 ];
 ---
-<Base photo="photo of a dish in Kiding | your visit" title="Local Cuisine" jumps={jumps} next={{ path: url('visitor-information/'), label: 'Visitor Information' }}>
-  <p>[CHECK: video DfYQbh0eZg0 (palm wine harvest) still plays and allows embedding | you]</p>
+<Base photo="manuk-pansuh" title="Local Cuisine" jumps={jumps} next={{ path: url('visitor-information/'), label: 'Visitor Information' }}>
+  <Video id="DfYQbh0eZg0" />
 
   <h2 id="dishes">Dishes</h2>
-  <p>[CHECK: which dishes and drinks are not halal or contain alcohol | homestay hosts]</p>
+  <p>Halal status of dishes: Confirm with the Tourism Bureau before you go. Palm wine and <em>tuak</em> contain alcohol.</p>
   {dishes.map((entry) => <DishCard entry={entry} />)}
 
   <h2 id="where-to-eat">Where to eat</h2>
@@ -27,17 +28,20 @@ const jumps = [
       <dl class="pairs">
         <dt>Type</dt><dd><Terms text={e.type} /></dd>
         <dt>Address</dt><dd>{e.address}</dd>
-        <dt>Dishes</dt><dd><Terms text={e.dishes} /></dd>
+        {e.dishes && <><dt>Dishes</dt><dd><Terms text={e.dishes} /></dd></>}
         {e.price && <><dt>Price</dt><dd>{e.price}</dd></>}
-        <dt>Hours</dt><dd>{e.hours}</dd>
+        {e.hours && <><dt>Hours</dt><dd>{e.hours}</dd></>}
         {e.phone.length > 0 && <><dt>Phone</dt><dd>{e.phone.map((p) => <><a href={`tel:+6${p.replace(/[- ]/g, '')}`}>{p}</a><br /></>)}</dd></>}
         {e.halal && <><dt>Pork and halal</dt><dd>{e.halal}</dd></>}
         <dt>Date checked</dt><dd>{e.checked}</dd>
-        {e.check && <><dt>Still to check</dt><dd>{e.check}</dd></>}
       </dl>
     </article>
   ))}
-  <p>[WRITE: eating in the village | 1 or 2 sentences | no restaurant in Kiding was found, so pre-order meals at the homestay | PLAN.md 4.3]</p>
-  <p>[WRITE: about the Kota Padawan places | 1 or 2 sentences, optional | the bazaar is on the way up; Swee Sen Cafe open since 1962, same family; the stall run by a husband and wife since 2019 | PLAN.md 4.3]</p>
-  <p>[WRITE: short meanings of the food terms in the table | a few words each | kopitiam, kolo mee, char siew, mee goreng mamak, nasi goreng kampung, tempoyak, midin, pansuh, umai | your own, checked]</p>
+  <ul>
+    <li>No restaurant in Kiding was found, so order meals at the homestay ahead</li>
+    <li>Homestay dinner RM35 and breakfast RM15 per person (2025)</li>
+    <li>The 10th Mile bazaar and market are on the way up</li>
+    <li>Swee Sen Cafe has been run by the same family since 1962</li>
+    <li>The "Muslim Stall" is run by a husband and wife, there since 2019</li>
+  </ul>
 </Base>

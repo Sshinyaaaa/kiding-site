@@ -4,6 +4,9 @@ title: "Nyok or ijok"
 term: "Nyok or ijok"
 ---
 
-[WRITE: Nyok or ijok | 80 to 120 words | palm wine, and how it differs from rice tuak; cover what it is, ingredients, how it is made, why it matters | PLAN.md 4.3]
-
-[CHECK: ingredients, method and meaning | homestay hosts]
+- Palm wine, called *nyok* or *ijok*
+- Made by villagers, who keep the tradition proudly
+- Different from *tuak* made from rice; both are shared socially
+- Rice *tuak* is made with glutinous rice and yeast (general, not Kiding-specific)
+- Contains alcohol
+- The video above shows a harvest in Kiding

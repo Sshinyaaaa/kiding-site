@@ -17,7 +17,7 @@ const Heading = `h${level}` as 'h3';
     <slot name="text" />
   </details>
   <figcaption>
-    <p>{g.caption}</p>
+    <ul>{g.caption.map((t) => <li>{t}</li>)}</ul>
     <p class="credit">{CREDIT}.{used.length > 0 && <> Data: {used.map((s, i) => <>{i > 0 && '; '}<a href={s.url}>{s.title}</a></>)}.</>}{'extra' in g && <> {g.extra}.</>}</p>
   </figcaption>
 </figure>

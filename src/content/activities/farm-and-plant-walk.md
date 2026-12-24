@@ -1,13 +1,16 @@
 ---
 order: 9
 title: "Pepper farm and jungle plant walk"
-difficulty: "[CHECK: difficulty | Tourism Bureau]"
-time: "[CHECK: time | Tourism Bureau]"
-distance: "[CHECK: distance | Tourism Bureau]"
-cost: "[CHECK: cost | Tourism Bureau]"
-guide: "[CHECK: whether a guide is needed | Tourism Bureau]"
-best: "[CHECK: best time | Tourism Bureau]"
-tip: "[WRITE: insider tip | 1 or 2 sentences | Good for families and non-hikers | PLAN.md 4.2]"
+difficulty: ""
+time: ""
+distance: ""
+cost: "Confirm with the Tourism Bureau before you go"
+guide: ""
+best: ""
+tip: ["Good for families and non-hikers", "Durian is the main seasonal fruit crop", "Villagers share the harvest with passing trekkers"]
 ---
 
-[WRITE: Pepper farm and jungle plant walk | 90 to 130 words including the tip | hill paddy, pepper, medicinal plants | PLAN.md 4.2]
+- Villagers grow hill paddy, pepper and highland vegetables
+- Black-pepper farm visits and edible plants
+- 35 medicinal plant species recorded in Kiding
+- Trails pass fruit trees, farm huts and bamboo-piped water

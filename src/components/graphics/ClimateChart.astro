@@ -7,7 +7,7 @@ const full = ['January','February','March','April','May','June','July','August',
 // 0 = January. Driest June to August, wettest December to February (PLAN.md 4.4).
 const kind = (i: number) => ([5, 6, 7].includes(i) ? 'driest' : [11, 0, 1].includes(i) ? 'wettest' : 'between');
 const level = { driest: 'Driest months', wettest: 'Wettest months', between: 'In between' };
-const months = full.map((name, i) => ({ name, rain: rain[i], days: days[i], high: high[i], low: low[i], level: level[kind(i)], note: climate.notes[kind(i)] }));
+const months = full.map((name, i) => ({ name, rain: rain[i], days: days[i], high: high[i], low: low[i], level: level[kind(i)], note: climate.notes[kind(i)].join('. ') + '.' }));
 
 const x = (i: number) => 42 + i * 26;          // left edge of a month slot
 const rainY = (v: number) => 190 - (v / 700) * 150;

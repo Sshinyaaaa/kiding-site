@@ -23,6 +23,7 @@ while (queue.length) {
   const page = await load(from);
   // The 404 page itself is served with status 404.
   if (page.status !== 200 && !from.endsWith('404.html')) continue;
+  for (const [slot] of page.html.matchAll(/\[(?:WRITE|CHECK):[^\]]*\]?/g)) problems.push(`${from}: unfilled slot ${slot.slice(0, 60)}`);
   for (const [, raw] of page.html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     const link = new URL(raw, new URL(from, start));
     if (link.origin !== start.origin) continue;

@@ -1,0 +1,34 @@
+---
+import Ridge from './Ridge.astro';
+import { item } from '../lib/media';
+
+// Nothing is requested from YouTube until the visitor presses Play.
+const m = item(Astro.props.id as string);
+---
+<figure class="video">
+  <div class="video-frame">
+    <button type="button" data-video={m.id} data-title={m.title}>
+      <Ridge />
+      <span>Play video<span class="visually-hidden">: {m.title}</span></span>
+    </button>
+  </div>
+  <figcaption>
+    <span class="photo-caption">{m.title}</span>
+    <span class="credit">Video: {m.creator}. <a href={m.sourceUrl}>Watch on YouTube</a></span>
+  </figcaption>
+</figure>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-video]')) {
+    button.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1`;
+      frame.title = button.dataset.title!;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      button.replaceWith(frame);
+      frame.focus();
+    });
+  }
+</script>

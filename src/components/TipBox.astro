@@ -1,3 +1,8 @@
+---
+import Terms from './Terms.astro';
+const { items } = Astro.props as { items: string[] };
+---
 <aside class="tip">
-  <p><strong>Insider tip:</strong> <slot /></p>
+  <p><strong>Insider tip</strong></p>
+  <ul>{items.map((t) => <li><Terms text={t} /></li>)}</ul>
 </aside>

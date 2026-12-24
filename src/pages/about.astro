@@ -6,6 +6,6 @@ import { url } from '../lib/site';
 const { Content, headings } = await render((await getEntry('pages', 'about'))!);
 const jumps = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, label: h.text }));
 ---
-<Base photo="photo of the village | your visit" title="About the Destination" jumps={jumps} next={{ path: url('things-to-do/'), label: 'Things to Do' }}>
+<Base photo="annah-rais-longhouse" title="About the Destination" jumps={jumps} next={{ path: url('things-to-do/'), label: 'Things to Do' }}>
   <Content />
 </Base>

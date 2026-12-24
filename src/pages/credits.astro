@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import sources from '../data/sources.json';
-import media from '../data/media.json';
+import { media } from '../lib/media';
 import graphics from '../data/graphics.json';
 import { CREDIT, url } from '../lib/site';
 ---
@@ -17,7 +17,9 @@ import { CREDIT, url } from '../lib/site';
   <ul>{sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
 
   <h2 id="media">Photos and videos</h2>
-  {media.length === 0
-    ? <p>[CHECK: photo and video credits, added to src/data/media.json | you]</p>
-    : <ul>{media.map((m: any) => <li><a href={m.sourceUrl}>{m.title}</a>, {m.creator}, {m.licence}, accessed {m.accessed}</li>)}</ul>}
+  <ul>
+    {media.map((m) => (
+      <li>{m.type === 'video' ? 'Video' : 'Photo'}: <a href={m.sourceUrl}>{m.title}</a>{m.caption && <> ({m.caption})</>}, {m.creator}, <a href={m.licenceUrl}>{m.licence}</a>, accessed {m.accessed}.{m.changes && <> {m.changes}.</>}</li>
+    ))}
+  </ul>
 </Base>

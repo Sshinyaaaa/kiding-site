@@ -6,7 +6,7 @@ import eating from '../data/eating.json';
 import { slug, url } from '../lib/site';
 
 type Item = { label: string; page: string; href: string; words?: string };
-const clean = (s: string) => s.replace(/\[(CHECK|WRITE):[^\]]*\]/g, '').replaceAll('*', '');
+const clean = (s: string) => s.replaceAll('*', '');
 const sorted = <T extends { data: { order: number } }>(list: T[]) => list.sort((a, b) => a.data.order - b.data.order);
 
 const about = await render((await getCollection('pages')).find((p) => p.id === 'about')!);
@@ -35,8 +35,8 @@ const groups: { title: string; items: Item[] }[] = [
     ...eating.map((e) => ({ page: clean(e.type), label: e.name, href: url(`local-cuisine/#${slug(e.name)}`), words: clean(`${e.address} ${e.dishes}`) })),
   ] },
   { title: 'Contacts', items: [...contacts.emergency, ...contacts.centres].map((c) => ({
-    page: clean(c.phone), label: c.name, href: url(`visitor-information/#${slug(c.name)}`),
-    words: `${clean(c.phone).replace(/[- ]/g, '')} phone emergency`,
+    page: c.tel ? c.phone : 'Contact', label: c.name, href: url(`visitor-information/#${slug(c.name)}`),
+    words: `${c.tel ? c.phone.replace(/[- ]/g, '') : ''} phone emergency`,
   })) },
 ];
 ---

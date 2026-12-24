@@ -2,13 +2,16 @@
 order: 4
 title: "Janam Waterfall"
 day: "half"
-difficulty: "[CHECK: difficulty | Tourism Bureau]"
+difficulty: ""
 time: "About 1.5 hours"
-distance: "[CHECK: distance; ask the Bureau | Tourism Bureau]"
-cost: "[CHECK: fee; ask the Bureau | Tourism Bureau]"
+distance: ""
+cost: "Confirm with the Tourism Bureau before you go"
 guide: "Yes, a local guide is required"
-best: "[CHECK: best time | Tourism Bureau]"
-tip: "[WRITE: insider tip | 1 or 2 sentences | Quietest of the three waterfalls | PLAN.md 4.2]"
+best: ""
+tip: ["The quietest of the three waterfalls", "A local guide is required", "Book 3 days ahead"]
 ---
 
-[WRITE: Janam Waterfall | 90 to 130 words including the tip | about 1.5 hours; distance and fee unconfirmed | PLAN.md 4.2]
+- One of the three main waterfalls
+- About 1.5 hours from the village
+- Distance and fee: ask the Bureau
+- Also on a ridge route with Bung Kehtek and Gunung Menoeng

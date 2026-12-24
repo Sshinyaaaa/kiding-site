@@ -3,6 +3,10 @@ order: 5
 title: "Etiquette and customs"
 ---
 
-[WRITE: visitor etiquette | about 80 words | book 3 days ahead; do not hike unannounced or without a local guide; ask before photographing people, homes or ceremonies; ask whether to remove shoes; take rubbish home. Do not present general Bidayuh customs as Kiding rules | PLAN.md 4.4]
+- Book 3 days ahead
+- Do not hike unannounced or without a local guide
+- Ask before photographing people, homes or ceremonies
+- Ask whether to remove shoes
+- Take your rubbish home
 
-[CHECK: confirm this list of customs | Tourism Bureau]
+Confirm with the Tourism Bureau before you go.

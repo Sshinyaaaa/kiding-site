@@ -6,10 +6,14 @@ time: "About 30 minutes"
 distanceLabel: "Walk from the village"
 distance: "About 1 km, uphill"
 height: "About 635 m (one source says 625 m)"
-cost: "[CHECK: cost | Tourism Bureau]"
+cost: "Confirm with the Tourism Bureau before you go"
 guide: "Yes, a local guide is required"
-best: "[CHECK: best time | Tourism Bureau]"
-tip: "[WRITE: insider tip | 1 or 2 sentences | Bring a torch and power bank | PLAN.md 4.2]"
+best: ""
+tip: ["Bring a torch", "Bring a charged power bank", "There is no electricity"]
 ---
 
-[WRITE: Camp at Bung Kehtek | 90 to 130 words including the tip | up to 4 small tents; no electricity | PLAN.md 4.2]
+- Hilltop campsite above the village
+- Small indoor hut and bamboo platform for up to 4 small tents
+- One bathroom; gravity-fed water
+- No electricity
+- Minimum 2 adults
