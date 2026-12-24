@@ -1,0 +1,35 @@
+---
+import Graphic from './Graphic.astro';
+---
+<!-- Only what the sources say is labelled: bamboo, chicken and heat. -->
+<Graphic id="bamboo" level={4}>
+  <svg viewBox="0 0 360 300" role="img" aria-label="Cutaway of a length of bamboo resting tilted over a fire, with pieces of chicken inside.">
+    <rect width="360" height="300" fill="#ffffff" />
+    <!-- fire -->
+    <path d="M118 262q-14-30 8-52 2 20 14 26-4-34 24-56-6 28 12 44 6-10 4-22 26 26 14 60Z" fill="#b3261e" />
+    <path d="M140 262q-8-20 10-34 0 14 10 18-2-18 12-30 0 22 14 32 4 6 0 14Z" fill="#d9bd84" />
+    <path d="M96 268h132M108 278l108-18M112 260l104 18" stroke="#1c261f" stroke-width="7" stroke-linecap="round" />
+    <!-- bamboo, cut open -->
+    <g transform="rotate(-24 180 140)">
+      <rect x="62" y="108" width="240" height="66" rx="6" fill="#3d6b4c" stroke="#1c261f" stroke-width="3" />
+      <rect x="86" y="118" width="212" height="46" fill="#efe3c6" stroke="#1c261f" stroke-width="2" />
+      <path d="M86 108v66M302 108v66" stroke="#1c261f" stroke-width="6" />
+      <g fill="#d9bd84" stroke="#1c261f" stroke-width="2">
+        <path d="M96 160q-6-22 16-26 24-2 22 16-2 14-38 10Z" />
+        <path d="M136 158q4-30 32-24 20 8 6 24-16 8-38 0Z" />
+        <path d="M180 162q-8-18 14-28 28-4 28 14-8 20-42 14Z" />
+        <path d="M228 158q0-24 26-22 24 6 14 22-18 10-40 0Z" />
+      </g>
+    </g>
+    <g font-size="13" font-weight="700">
+      <path d="M228 74 252 40" stroke="#1c261f" /><text x="254" y="34">Open end</text>
+      <path d="M150 136 96 62" stroke="#1c261f" /><text x="40" y="54">Chicken pieces</text>
+      <path d="M262 126 300 164" stroke="#1c261f" /><text x="276" y="180">Bamboo</text>
+      <path d="M192 250 262 262" stroke="#1c261f" /><text x="266" y="266">Fire</text>
+    </g>
+  </svg>
+  <div slot="text">
+    <p>A length of bamboo rests at a slant over a fire. It is shown cut open, with pieces of chicken inside and one end open.</p>
+  </div>
+  <p>[CHECK: what else goes in with the chicken, how the open end is closed, and how long it cooks | homestay hosts]</p>
+</Graphic>

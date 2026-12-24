@@ -17,5 +17,14 @@
       "climate"
     ],
     "caption": "[WRITE: caption for the climate chart | 1 sentence | Kuching averages; driest June to August, wettest December to February | PLAN.md 4.4]"
+  },
+  {
+    "id": "bamboo",
+    "title": "Chicken cooking inside bamboo",
+    "sources": [
+      "wilson-2020",
+      "homestay"
+    ],
+    "caption": "[WRITE: caption for the bamboo cutaway | 1 sentence | chicken is cooked inside bamboo; visitors can cook it with their hosts | PLAN.md 4.3]"
   }
 ]
