@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import ClimateChart from '../components/graphics/ClimateChart.astro';
 import VillageMap from '../components/graphics/VillageMap.astro';
+import CostEstimator from '../components/CostEstimator.astro';
 import RouteMap from '../components/graphics/RouteMap.astro';
 import Base from '../layouts/Base.astro';
 import contacts from '../data/contacts.json';
@@ -24,6 +25,7 @@ const link = (id?: string) => sources.find((s) => s.id === id);
     <section>
       <h2 id={id}>{data.title}</h2>
       <Content />
+      {id === 'accommodation' && <CostEstimator />}
       {id === 'transportation' && <><RouteMap /><VillageMap /></>}
 
       {data.table === 'emergency' && (

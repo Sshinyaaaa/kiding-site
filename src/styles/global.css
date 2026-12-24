@@ -217,3 +217,14 @@ a[href^='tel:'] { white-space: nowrap; font-weight: 600; }
 #site-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
 #site-menu[hidden] { display: none; }
 tr[id] { scroll-margin-top: 6rem; }
+
+.estimator { border: 2px solid var(--forest); background: var(--white); padding: 1rem; margin: 1.5rem 0; max-width: 30rem; }
+.estimator h3 { margin: 0; color: var(--forest); }
+.estimator fieldset { border: 0; padding: 0; margin: 0.75rem 0; }
+.estimator legend { font-weight: 700; font-size: 0.9rem; }
+.estimator label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; }
+.estimator .num { justify-content: space-between; }
+.estimator input[type='number'] { font: 1rem var(--sans); width: 5rem; padding: 0.3rem 0.5rem; border: 2px solid var(--forest); border-radius: 0.25rem; }
+.estimator input[type='radio'], .estimator input[type='checkbox'] { accent-color: var(--forest); width: 1.1rem; height: 1.1rem; }
+.estimator output { display: block; background: var(--bamboo-pale); padding: 0.75rem; font-weight: 700; }
+.estimator .small { font-size: 0.85rem; margin: 0.5rem 0 0; }

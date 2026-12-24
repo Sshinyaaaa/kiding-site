@@ -1,0 +1,52 @@
+---
+// 2025 homestay rates (PLAN.md 4.4, research.md section 5) and meal prices (4.3).
+---
+<!-- Hidden until the script runs; the rate table above covers no-JavaScript. -->
+<form class="estimator" hidden>
+  <h3>Cost estimate</h3>
+  <p><strong>Estimate, confirm with host.</strong> Uses 2025 rates.</p>
+  <fieldset>
+    <legend>Visitors</legend>
+    <label><input type="radio" name="who" value="my" checked /> Malaysians</label>
+    <label><input type="radio" name="who" value="other" /> Non-Malaysians</label>
+  </fieldset>
+  <label class="num">Number of people (2 to 32) <input type="number" name="people" min="2" max="32" value="4" inputmode="numeric" /></label>
+  <label class="num">Number of nights <input type="number" name="nights" min="1" max="14" value="1" inputmode="numeric" /></label>
+  <fieldset>
+    <legend>Meals for everyone, each night</legend>
+    <label><input type="checkbox" name="dinner" /> Dinner, RM35 each</label>
+    <label><input type="checkbox" name="breakfast" /> Breakfast, RM15 each</label>
+  </fieldset>
+  <output aria-live="polite"></output>
+  <p class="small">Not included: guide, entrance, 4WD transfer and parking.</p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.estimator')!;
+  const out = form.querySelector('output')!;
+  const rates = { my: { flat: 300, each: 35 }, other: { flat: 350, each: 40 } };
+  const money = ([a, b]: number[]) => (a === b ? `RM${a}` : `RM${a} to RM${b}`);
+
+  const run = () => {
+    const data = new FormData(form);
+    const people = Number(data.get('people'));
+    const nights = Number(data.get('nights'));
+    if (!Number.isInteger(people) || people < 2 || people > 32 || !Number.isInteger(nights) || nights < 1 || nights > 14) {
+      out.textContent = 'Enter 2 to 32 people and 1 to 14 nights.';
+      return;
+    }
+    const { flat, each } = rates[data.get('who') as 'my' | 'other'];
+    // The rate card does not say how exactly 10, or more than 10, is counted, so show both readings.
+    const readings = people < 10 ? [flat, flat]
+      : people === 10 ? [flat, 10 * each]
+      : [people * each, flat + (people - 10) * each];
+    const stay = [Math.min(...readings) * nights, Math.max(...readings) * nights];
+    const food = ((data.has('dinner') ? 35 : 0) + (data.has('breakfast') ? 15 : 0)) * people * nights;
+    out.textContent = `Stay ${money(stay)}` + (food ? `, meals RM${food}` : '') + `. Total ${money([stay[0] + food, stay[1] + food])}.`
+      + (stay[0] !== stay[1] ? ' Ask the host how groups of 10 or more are counted.' : '');
+  };
+  form.addEventListener('input', run);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.hidden = false;
+  run();
+</script>
