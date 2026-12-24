@@ -6,7 +6,7 @@ time: "[CHECK: time | Tourism Bureau]"
 distance: "[CHECK: distance | Tourism Bureau]"
 cost: "[CHECK: cost | Tourism Bureau]"
 guide: "[CHECK: whether a guide is needed | Tourism Bureau]"
-best: "[CHECK: best time | Tourism Bureau]"
+best: "Sunrise and sunset"
 tip: "[WRITE: insider tip | 1 or 2 sentences | Stay overnight; day visitors miss it | PLAN.md 4.2]"
 ---
 

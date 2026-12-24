@@ -3,13 +3,13 @@
     "type": "In the village",
     "name": "Homestay meals",
     "address": "Kampung Kiding",
-    "dishes": "[CHECK: dishes served | phone the homestay]",
+    "dishes": "Dinner: white rice, *pucuk ubi goreng*, *umbud sup*, *ikan gonjeng goreng*, *ayam pansuh*. Breakfast: *sohkoi bandung*, fried *bihun*, *kopi o* or *teh o*, mineral water",
     "hours": "[CHECK: meal times | phone the homestay]",
     "phone": [
       "013-578 4119",
       "012-870 7889"
     ],
-    "checked": "2025 rates",
+    "checked": "2025 (operator rate card)",
     "price": "Dinner RM35, breakfast RM15 (2025)",
     "halal": "",
     "check": ""
