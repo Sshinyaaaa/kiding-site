@@ -37,7 +37,8 @@ const { title, next, jumps = [] } = Astro.props;
   header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid; }
   [aria-current="page"] { font-weight: bold; }
   h2, h3 { scroll-margin-top: 5rem; }
-  table { border-collapse: collapse; }
+  table { border-collapse: collapse; overflow-wrap: normal; }
+  td a[href^="tel:"] { white-space: nowrap; }
   th, td { border: 1px solid; padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
   .scroll { overflow-x: auto; }
   body { overflow-wrap: anywhere; }
