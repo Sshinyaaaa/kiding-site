@@ -6,7 +6,7 @@ const { name, level = 0 } = Astro.props;
 <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" stroke="#1c261f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
   {name === 'difficulty' && (<>
     <path d="M24 3 45 24 24 45 3 24Z" fill="#d9bd84" />
-    {level === 0 && <path d="M11 31 20 17l5 8 4-5 8 11Z" fill="#1f4a36" />}
+    {level === 0 && <path d="M18 19q0-6 6-6t6 6q0 4-6 7v3M24 35v1" fill="none" stroke-width="3.5" />}
     {level === 1 && <path d="M15 31l9-11 9 11Z" fill="#1f4a36" />}
     {level === 2 && <path d="M10 31l9-12 5 7 5-7 9 12Z" fill="#1f4a36" />}
     {level === 3 && <path d="M9 32l8-12 4 5 5-13 6 12 3-3 5 11Z" fill="#b3261e" />}
