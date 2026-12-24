@@ -36,14 +36,14 @@
       return;
     }
     const { flat, each } = rates[data.get('who') as 'my' | 'other'];
-    // The rate card does not say how exactly 10, or more than 10, is counted, so show both readings.
+    // The rate card leaves exactly 10 people unclear, so that case shows both readings.
     const readings = people < 10 ? [flat, flat]
       : people === 10 ? [flat, 10 * each]
-      : [people * each, flat + (people - 10) * each];
+      : [people * each, people * each];
     const stay = [Math.min(...readings) * nights, Math.max(...readings) * nights];
     const food = ((data.has('dinner') ? 35 : 0) + (data.has('breakfast') ? 15 : 0)) * people * nights;
     out.textContent = `Stay ${money(stay)}` + (food ? `, meals RM${food}` : '') + `. Total ${money([stay[0] + food, stay[1] + food])}.`
-      + (stay[0] !== stay[1] ? ' Ask the host how groups of 10 or more are counted.' : '');
+      + (stay[0] !== stay[1] ? ' Ask the host how a group of exactly 10 is charged.' : '');
   };
   form.addEventListener('input', run);
   form.addEventListener('submit', (e) => e.preventDefault());

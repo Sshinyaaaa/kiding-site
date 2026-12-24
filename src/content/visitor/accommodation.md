@@ -9,9 +9,9 @@ Homestay rates (2025), per night:
 
 | Visitor | Under 10 people | More than 10 people |
 |---|---|---|
-| Malaysians | RM300 | RM35 per person |
-| Non-Malaysians | RM350 | RM40 per person |
+| Malaysians | RM300 | RM35 each, for everyone |
+| Non-Malaysians | RM350 | RM40 each, for everyone |
 
-[CHECK: 2026 rates, the price for exactly 10 people, and whether the per-person rate covers everyone or only those above 10 | Kampung Kiding Homestay]
+[CHECK: 2026 rates, the price for exactly 10 people | Kampung Kiding Homestay]
 
 [CHECK: campsite fee and Backyard Tour package prices | Tourism Bureau and Backyard Tour]
