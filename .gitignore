@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .astro/
+
+# Private: stays on this computer
+PLAN.md
+CLAUDE.md
+docs/
