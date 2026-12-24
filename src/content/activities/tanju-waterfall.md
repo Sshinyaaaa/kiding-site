@@ -1,6 +1,8 @@
 ---
 order: 3
 title: "Tanju Waterfall"
+levels: ["hard"]
+day: "full"
 difficulty: "Hard; not for beginners"
 time: "2 hours 15 minutes to 3.5 hours"
 distance: "5 to 7.5 km one way"

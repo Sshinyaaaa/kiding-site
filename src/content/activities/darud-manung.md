@@ -1,6 +1,8 @@
 ---
 order: 2
 title: "Darud Manung summit"
+levels: ["easy", "moderate"]
+day: "half"
 difficulty: "Easy to moderate"
 time: "1.5 to 2 hours"
 distance: "About 1.8 km one way, about 400 m climb, shaded"

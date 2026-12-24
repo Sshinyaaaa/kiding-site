@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Sticker from './Sticker.astro';
+import Icon from './graphics/Icon.astro';
 import TipBox from './TipBox.astro';
 
 const { entry } = Astro.props as { entry: CollectionEntry<'activities'> };
@@ -15,11 +16,11 @@ const rows = [
   <p class="tiny" aria-hidden="true">No. {String(d.order).padStart(2, '0')}</p>
   <h2 id={entry.id}>{d.title}</h2>
   <ul class="badges">
-    <Sticker kind="difficulty" label="Difficulty" value={d.difficulty} />
+    <Sticker kind="difficulty" level={d.levels.includes('hard') ? 3 : d.levels.includes('moderate') && !d.levels.includes('easy') ? 2 : d.levels.includes('easy') ? 1 : 0} label="Difficulty" value={d.difficulty} />
     <Sticker kind="guide" label="Guide needed" value={d.guide} />
     <Sticker kind="cost" label="Cost" value={d.cost} />
   </ul>
-  <dl class="pairs">{rows.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl>
+  <dl class="pairs">{rows.map(([k, v]) => (<><dt>{k === 'Best time' && <Icon name="season" />}{k}</dt><dd>{v}</dd></>))}</dl>
   <Content />
   <TipBox>{d.tip}</TipBox>
 </article>

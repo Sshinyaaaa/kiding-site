@@ -1,0 +1,20 @@
+---
+import Graphic from './Graphic.astro';
+import Icon from './Icon.astro';
+
+const items = [
+  { name: 'difficulty', level: 1, label: 'Easy', shape: 'one small peak' },
+  { name: 'difficulty', level: 2, label: 'Moderate', shape: 'two peaks' },
+  { name: 'difficulty', level: 3, label: 'Hard', shape: 'tall red peaks' },
+  { name: 'difficulty', level: 0, label: 'Difficulty not rated', shape: 'low dark hills' },
+  { name: 'guide', label: 'Guide', shape: 'compass' },
+  { name: 'cost', label: 'Cost', shape: 'price tag' },
+  { name: 'season', label: 'Best time', shape: 'calendar' },
+] as const;
+---
+<Graphic id="icons" level={2}>
+  <ul class="icon-key">
+    {items.map((i) => <li><Icon name={i.name} level={'level' in i ? i.level : 0} />{i.label}</li>)}
+  </ul>
+  <ul slot="text">{items.map((i) => <li>{i.label}: {i.shape}.</li>)}</ul>
+</Graphic>

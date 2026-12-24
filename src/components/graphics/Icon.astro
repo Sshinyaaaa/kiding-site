@@ -1,0 +1,29 @@
+---
+// One hand-drawn set: dark outline, place colours. The text beside it carries the fact.
+interface Props { name: 'difficulty' | 'guide' | 'cost' | 'season'; level?: number; title?: string }
+const { name, level = 0 } = Astro.props;
+---
+<svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" stroke="#1c261f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  {name === 'difficulty' && (<>
+    <path d="M24 3 45 24 24 45 3 24Z" fill="#d9bd84" />
+    {level === 0 && <path d="M11 31 20 17l5 8 4-5 8 11Z" fill="#1f4a36" />}
+    {level === 1 && <path d="M15 31l9-11 9 11Z" fill="#1f4a36" />}
+    {level === 2 && <path d="M10 31l9-12 5 7 5-7 9 12Z" fill="#1f4a36" />}
+    {level === 3 && <path d="M9 32l8-12 4 5 5-13 6 12 3-3 5 11Z" fill="#b3261e" />}
+  </>)}
+  {name === 'guide' && (<>
+    <circle cx="24" cy="24" r="21" fill="#f6f7f2" />
+    <path d="M31 13 27 27 17 35l4-14Z" fill="#ab2a1f" />
+    <circle cx="24" cy="24" r="2.5" fill="#f6f7f2" />
+  </>)}
+  {name === 'cost' && (<>
+    <path d="M5 8h20l19 19-17 17L5 22Z" fill="#efe3c6" />
+    <circle cx="14" cy="17" r="3.5" fill="#f6f7f2" />
+    <path d="m22 30 8-8m-4 12 8-8" fill="none" />
+  </>)}
+  {name === 'season' && (<>
+    <rect x="5" y="9" width="38" height="34" rx="4" fill="#f6f7f2" />
+    <path d="M5 19h38M15 4v9M33 4v9" fill="none" />
+    <circle cx="24" cy="31" r="6" fill="#d9bd84" />
+  </>)}
+</svg>

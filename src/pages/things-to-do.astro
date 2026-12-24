@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HikeCompare from '../components/graphics/HikeCompare.astro';
+import IconKey from '../components/graphics/IconKey.astro';
 import ActivityCard from '../components/ActivityCard.astro';
 import { url } from '../lib/site';
 
@@ -10,6 +11,8 @@ const jumps = [{ id: 'compare', label: 'Compare the walks' }, ...activities.map(
 ---
 <Base title="Things to Do" jumps={jumps} next={{ path: url('local-cuisine/'), label: 'Local Cuisine' }}>
   <p>[CHECK: video E4KYxZqb31Q (Darud Manung) still plays and allows embedding | you]</p>
+  <IconKey />
+
   <h2 id="compare">Compare the walks</h2>
   <HikeCompare />
   {activities.map((entry) => <ActivityCard entry={entry} />)}

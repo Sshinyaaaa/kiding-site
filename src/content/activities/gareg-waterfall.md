@@ -1,6 +1,8 @@
 ---
 order: 1
 title: "Gareg Waterfall"
+levels: ["moderate"]
+day: "half"
 difficulty: "Moderate; steep and muddy in places"
 time: "Half a day"
 distance: "About 8 km return, 450 to 480 m total climb"

@@ -1,6 +1,7 @@
 ---
 order: 4
 title: "Janam Waterfall"
+day: "half"
 difficulty: "[CHECK: difficulty | Tourism Bureau]"
 time: "About 1.5 hours"
 distance: "[CHECK: distance; ask the Bureau | Tourism Bureau]"

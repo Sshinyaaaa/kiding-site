@@ -17,6 +17,8 @@ export const collections = {
     schema: z.object({
       order: z.number(),
       title: z.string(),
+      levels: z.array(z.enum(['easy', 'moderate', 'hard'])).default([]),
+      day: z.enum(['half', 'full']).optional(),
       difficulty: z.string(),
       time: z.string(),
       distance: z.string(),

@@ -40,5 +40,11 @@
       "wilson-2015"
     ],
     "caption": "[WRITE: caption for the hike comparison | 1 sentence | help a visitor choose a walk; sources differ, so check with the Bureau | your own]"
+  },
+  {
+    "id": "icons",
+    "title": "Key to the trail icons",
+    "sources": [],
+    "caption": "[WRITE: caption for the icon key | 1 sentence | what the icons on this page mean | your own]"
   }
 ]

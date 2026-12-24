@@ -186,3 +186,8 @@ a[href^='tel:'] { white-space: nowrap; font-weight: 600; }
 .track .high { background: repeating-linear-gradient(135deg, var(--forest) 0 3px, var(--bamboo) 3px 6px); }
 .graphic table { font-size: 0.85rem; }
 @media (max-width: 40rem) { .graphic table th, .graphic table td { padding-inline: 0.3rem; font-size: 0.75rem; overflow-wrap: anywhere; } }
+
+.icon { width: 1.6rem; height: 1.6rem; vertical-align: -0.45rem; margin-right: 0.4rem; flex: none; }
+.badge svg.icon { width: 3rem; height: 3rem; margin: 0; }
+.icon-key { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.6rem; font-size: 0.9rem; }
+.icon-key .icon { width: 2.25rem; height: 2.25rem; vertical-align: -0.7rem; }
