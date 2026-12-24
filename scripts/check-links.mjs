@@ -16,7 +16,7 @@ async function load(path) {
   return pages.get(path);
 }
 
-const queue = [base, `${base}404.html`];
+const queue = [base, `${base}search/`, `${base}404.html`];
 const seen = new Set(queue);
 while (queue.length) {
   const from = queue.shift();
