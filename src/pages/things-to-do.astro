@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ActivityCard from '../components/ActivityCard.astro';
+import { url } from '../lib/site';
+
+const activities = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
+const jumps = activities.map((a) => ({ id: a.id, label: a.data.title }));
+---
+<Base title="Things to Do" jumps={jumps} next={{ path: url('local-cuisine/'), label: 'Local Cuisine' }}>
+  <p>[CHECK: video E4KYxZqb31Q (Darud Manung) still plays and allows embedding | you]</p>
+  {activities.map((entry) => <ActivityCard entry={entry} />)}
+  <p>[WRITE: Gua Baran caves | 1 sentence | say only "ask your guide for the legend"; no written version was found, so do not invent one | PLAN.md 4.2]</p>
+  <p><a href={url('local-cuisine/#ayam-pansuh')}>Cooking in bamboo: see Local Cuisine</a></p>
+</Base>

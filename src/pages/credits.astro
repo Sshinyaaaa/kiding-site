@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import sources from '../data/sources.json';
+import media from '../data/media.json';
+import { url } from '../lib/site';
+---
+<Base title="Credits and Sources" jumps={[{ id: 'sources', label: 'Sources' }, { id: 'media', label: 'Photos and videos' }]} next={{ path: url(), label: 'Home' }}>
+  <h2 id="sources">Sources</h2>
+  <ul>{sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+
+  <h2 id="media">Photos and videos</h2>
+  {media.length === 0
+    ? <p>[CHECK: photo and video credits, added to src/data/media.json | you]</p>
+    : <ul>{media.map((m: any) => <li><a href={m.sourceUrl}>{m.title}</a>, {m.creator}, {m.licence}, accessed {m.accessed}</li>)}</ul>}
+</Base>

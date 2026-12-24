@@ -1,0 +1,37 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import contacts from '../data/contacts.json';
+import { url } from '../lib/site';
+
+const home = (await getEntry('pages', 'home'))!.data;
+const bureau = contacts.centres[0];
+---
+<Base title="Kampung Kiding" next={{ path: url('about/'), label: 'About the Destination' }}>
+  <p>[CHECK: full-width photo of Kiding, with written permission | Kampung Kiding Tourism Bureau, or your own]</p>
+  <p>{home.hook}</p>
+  <p><a href={url('visitor-information/')}>Plan your visit</a></p>
+
+  <h2>Kiding at a glance</h2>
+  <dl>
+    <dt>Height</dt><dd>About 440 m</dd>
+    <dt>Distance from Kuching International Airport</dt><dd>About 51 km</dd>
+    <dt>Households</dt><dd>About 65 (2026 water pilot)</dd>
+    <dt>Best months</dt><dd>June to August, the driest in the Kuching rainfall table</dd>
+  </dl>
+
+  <h2>Three reasons to come</h2>
+  <ul>
+    {home.reasons!.map((r) => <li><a href={url(r.page)}>{r.label}</a>: {r.text}</li>)}
+  </ul>
+
+  <h2>Video</h2>
+  <p>[CHECK: video keLGkPkg6Gg (Kampung Kiding and Gareg Waterfall) still plays and allows embedding | you]</p>
+
+  <h2>Before you go</h2>
+  <dl>
+    <dt>Book ahead</dt><dd>3 days</dd>
+    <dt>Vehicle</dt><dd>4WD advised</dd>
+    <dt>Who to call</dt><dd>{bureau.name}: <a href={`tel:${bureau.tel}`}>{bureau.phone}</a></dd>
+  </dl>
+</Base>

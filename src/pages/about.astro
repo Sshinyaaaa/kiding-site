@@ -1,0 +1,11 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+
+const { Content, headings } = await render((await getEntry('pages', 'about'))!);
+const jumps = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, label: h.text }));
+---
+<Base title="About the Destination" jumps={jumps} next={{ path: url('things-to-do/'), label: 'Things to Do' }}>
+  <Content />
+</Base>

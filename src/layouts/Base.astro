@@ -1,0 +1,44 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title: string; next?: { path: string; label: string }; jumps?: { id: string; label: string }[] }
+const { title, next, jumps = [] } = Astro.props;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Kampung Kiding' ? title : `${title} | Kampung Kiding`}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <h1>{title}</h1>
+      {jumps.length > 0 && (
+        <nav aria-labelledby="on-this-page">
+          <p id="on-this-page"><strong>On this page</strong></p>
+          <ul>{jumps.map((j) => <li><a href={`#${j.id}`}>{j.label}</a></li>)}</ul>
+        </nav>
+      )}
+      <slot />
+      {next && <p class="next"><a href={next.path}>Next: {next.label}</a></p>}
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  /* Function only. The design comes in the next phase. */
+  .skip { position: absolute; left: -999em; }
+  .skip:focus { position: static; }
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid; }
+  [aria-current="page"] { font-weight: bold; }
+  h2, h3 { scroll-margin-top: 5rem; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid; padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  body { overflow-wrap: anywhere; }
+</style>

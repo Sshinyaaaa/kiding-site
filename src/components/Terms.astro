@@ -1,0 +1,5 @@
+---
+// Shows *asterisked* words in italics, for Bidayuh and Malay terms in data files.
+const { text } = Astro.props as { text: string };
+---
+{text.split('*').map((part, i) => (i % 2 ? <em>{part}</em> : part))}

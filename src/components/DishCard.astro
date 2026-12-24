@@ -1,0 +1,10 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+
+const { entry } = Astro.props as { entry: CollectionEntry<'dishes'> };
+const { Content } = await render(entry);
+---
+<article>
+  <h3 id={entry.id}>{entry.data.term ? <em>{entry.data.title}</em> : entry.data.title}</h3>
+  <Content />
+</article>

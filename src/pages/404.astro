@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { menu, url } from '../lib/site';
+---
+<Base title="Page not found">
+  <p>Choose a page:</p>
+  <ul>{menu.map((item) => <li><a href={url(item.path)}>{item.label}</a></li>)}</ul>
+</Base>

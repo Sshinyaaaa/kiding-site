@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import contacts from '../data/contacts.json';
+import climate from '../data/climate.json';
+import sources from '../data/sources.json';
+import { url } from '../lib/site';
+
+const entries = (await getCollection('visitor')).sort((a, b) => a.data.order - b.data.order);
+const sections = await Promise.all(entries.map(async (e) => ({ ...e, Content: (await render(e)).Content })));
+const jumps = [
+  ...sections.map((s) => ({ id: s.id, label: s.data.title })),
+  { id: 'packing-list', label: 'Packing list' },
+];
+const link = (id?: string) => sources.find((s) => s.id === id);
+---
+<Base title="Visitor Information" jumps={jumps} next={{ path: url(), label: 'Home' }}>
+  <p>[CHECK: video WuBqjfBfq-c (the road up) still plays and allows embedding | you]</p>
+
+  {sections.map(({ id, data, Content }) => (
+    <section>
+      <h2 id={id}>{data.title}</h2>
+      <Content />
+
+      {data.table === 'emergency' && (
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Service</th><th>Number</th><th>Source</th><th>Still to check</th></tr></thead>
+            <tbody>
+              {contacts.emergency.map((c) => (
+                <tr>
+                  <td>{c.name}</td>
+                  <td>{c.tel ? <a href={`tel:${c.tel}`}>{c.phone}</a> : c.phone}</td>
+                  <td>{link(c.source) ? <a href={link(c.source)!.url}>{link(c.source)!.title}</a> : 'National number'}</td>
+                  <td>{c.check}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {data.table === 'climate' && (
+        <div class="scroll">
+          <table>
+            <caption>Kuching, near sea level; Kiding is higher and cooler. Source: <a href={link('climate')!.url}>weather2travel.com</a></caption>
+            <thead><tr><th></th>{climate.months.map((m) => <th scope="col">{m}</th>)}</tr></thead>
+            <tbody>
+              {climate.rows.map((r) => (<tr><th scope="row">{r.label}</th>{r.values.map((v) => <td>{v}</td>)}</tr>))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {data.table === 'centres' && (
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Contact</th><th>Phone</th><th>Hours</th><th>Still to check</th></tr></thead>
+            <tbody>
+              {contacts.centres.map((c) => (
+                <tr>
+                  <td>{c.name}</td>
+                  <td>{c.tel ? <a href={`tel:${c.tel}`}>{c.phone}</a> : c.phone}</td>
+                  <td>{'hours' in c ? c.hours : ''}</td>
+                  <td>{c.check}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  ))}
+
+  <h2 id="packing-list">Packing list</h2>
+  <p>[WRITE: printable packing list | short list | torch and power bank (no electricity at Bung Kehtek); add your own items | PLAN.md 4.2 and 4.4]</p>
+</Base>

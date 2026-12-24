@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Terms from '../components/Terms.astro';
+import eating from '../data/eating.json';
+import DishCard from '../components/DishCard.astro';
+import { url } from '../lib/site';
+
+const dishes = (await getCollection('dishes')).sort((a, b) => a.data.order - b.data.order);
+const jumps = [
+  { id: 'dishes', label: 'Dishes' },
+  ...dishes.map((d) => ({ id: d.id, label: d.data.title })),
+  { id: 'where-to-eat', label: 'Where to eat' },
+];
+---
+<Base title="Local Cuisine" jumps={jumps} next={{ path: url('visitor-information/'), label: 'Visitor Information' }}>
+  <p>[CHECK: video DfYQbh0eZg0 (palm wine harvest) still plays and allows embedding | you]</p>
+
+  <h2 id="dishes">Dishes</h2>
+  <p>[CHECK: which dishes and drinks are not halal or contain alcohol | homestay hosts]</p>
+  {dishes.map((entry) => <DishCard entry={entry} />)}
+
+  <h2 id="where-to-eat">Where to eat</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr>{['Type', 'Name', 'Address', 'Dishes', 'Price', 'Hours', 'Phone', 'Pork and halal', 'Date checked', 'Still to check'].map((h) => <th>{h}</th>)}</tr></thead>
+      <tbody>
+        {eating.map((e) => (
+          <tr>
+            <td><Terms text={e.type} /></td>
+            <td>{e.name}</td>
+            <td>{e.address}</td>
+            <td><Terms text={e.dishes} /></td>
+            <td>{e.price}</td>
+            <td>{e.hours}</td>
+            <td>{e.phone.map((p) => <><a href={`tel:+6${p.replace(/[- ]/g, '')}`}>{p}</a><br /></>)}</td>
+            <td>{e.halal}</td>
+            <td>{e.checked}</td>
+            <td>{e.check}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>[WRITE: eating in the village | 1 or 2 sentences | no restaurant in Kiding was found, so pre-order meals at the homestay | PLAN.md 4.3]</p>
+  <p>[WRITE: about the Kota Padawan places | 1 or 2 sentences, optional | the bazaar is on the way up; Swee Sen Cafe open since 1962, same family; the stall run by a husband and wife since 2019 | PLAN.md 4.3]</p>
+  <p>[WRITE: short meanings of the food terms in the table | a few words each | kopitiam, kolo mee, char siew, mee goreng mamak, nasi goreng kampung, tempoyak, midin, pansuh, umai | your own, checked]</p>
+</Base>

@@ -1,0 +1,91 @@
+{
+  "emergency": [
+    {
+      "name": "Police, ambulance, fire",
+      "phone": "999",
+      "tel": "999",
+      "source": null,
+      "check": ""
+    },
+    {
+      "name": "Sarawak General Hospital",
+      "phone": "082-276 666",
+      "tel": "+6082276666",
+      "source": "sgh",
+      "check": ""
+    },
+    {
+      "name": "Padawan District Police HQ",
+      "phone": "082-862 642",
+      "tel": "+6082862642",
+      "source": "police-hq",
+      "check": ""
+    },
+    {
+      "name": "Padawan police operations room",
+      "phone": "082-862 233",
+      "tel": "+6082862233",
+      "source": "police-ops",
+      "check": ""
+    },
+    {
+      "name": "Kota Padawan (Batu 10) police",
+      "phone": "082-612 222",
+      "tel": "+6082612222",
+      "source": "police-batu10",
+      "check": "[CHECK: old listing | call to check]"
+    },
+    {
+      "name": "Klinik Komuniti Padawan, 10th Mile",
+      "phone": "082-370 061",
+      "tel": "+6082370061",
+      "source": "klinik-padawan",
+      "check": "[CHECK: date of the listing unclear | call to check]"
+    },
+    {
+      "name": "Klinik Kesihatan Bunuk (Benuk), on the road up",
+      "phone": "082-765 963",
+      "tel": "+6082765963",
+      "source": "klinik-bunuk",
+      "check": "[CHECK: name and number; the source page would not open | phone the clinic]"
+    }
+  ],
+  "centres": [
+    {
+      "name": "Kampung Kiding Tourism Bureau",
+      "phone": "011-2422 4558",
+      "tel": "+601124224558",
+      "source": null,
+      "check": ""
+    },
+    {
+      "name": "Kuching Visitors' Information Centre, Old Courthouse",
+      "phone": "082-410 944",
+      "tel": "+6082410944",
+      "source": null,
+      "check": "[CHECK: hours and number | one quick call]",
+      "hours": "Mon to Fri 9 am to 6 pm; Sat, Sun and public holidays 9 am to 3 pm"
+    },
+    {
+      "name": "Sarawak Tourism Board office",
+      "phone": "082-423 600",
+      "tel": "+6082423600",
+      "source": null,
+      "check": ""
+    },
+    {
+      "name": "Kampung Kiding Homestay (Dorong)",
+      "phone": "013-578 4119",
+      "tel": "+60135784119",
+      "source": null,
+      "check": ""
+    },
+    {
+      "name": "Kampung Kiding Homestay (Larisa)",
+      "phone": "012-870 7889",
+      "tel": "+60128707889",
+      "source": null,
+      "check": ""
+    }
+  ]
+}

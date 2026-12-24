@@ -1,0 +1,30 @@
+---
+import { menu, url } from '../lib/site';
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header>
+  <p><a href={url()}>Kampung Kiding</a></p>
+  <button type="button" id="menu-button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+  <nav id="site-menu" aria-label="Main">
+    <ul>
+      {menu.map((item) => (
+        <li><a href={url(item.path)} aria-current={here === url(item.path) ? 'page' : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Without JavaScript the menu stays visible.
+  const button = document.querySelector<HTMLButtonElement>('#menu-button')!;
+  const nav = document.querySelector<HTMLElement>('#site-menu')!;
+  const narrow = window.matchMedia('(max-width: 40rem)');
+  const set = (open: boolean) => {
+    button.setAttribute('aria-expanded', String(open));
+    nav.hidden = narrow.matches && !open;
+  };
+  const reset = () => { button.hidden = !narrow.matches; set(false); };
+  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+  narrow.addEventListener('change', reset);
+  reset();
+</script>
