@@ -10,4 +10,4 @@ const m = item(id);
 const file = files[`../assets/photos/${m.file}`];
 if (!file) throw new Error(`No file for ${id}`);
 ---
-<Image src={file.default} alt={m.alt} widths={[400, 800, 1200, file.default.width].filter((w, i, a) => w <= file.default.width && a.indexOf(w) === i)} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+<Image src={file.default} alt={m.alt} widths={[400, 800, 1200, file.default.width].filter((w, i, a) => w <= file.default.width && a.indexOf(w) === i)} sizes={sizes} quality={70} loading={eager ? 'eager' : 'lazy'} />
