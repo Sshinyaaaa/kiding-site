@@ -1,0 +1,56 @@
+---
+const groups = [
+  { name: 'level', legend: 'Difficulty', options: [['', 'Any'], ['easy', 'Easy'], ['moderate', 'Moderate'], ['hard', 'Hard']] },
+  { name: 'day', legend: 'Time needed', options: [['', 'Any'], ['half', 'Half day'], ['full', 'Full day']] },
+];
+---
+<!-- Hidden until the script runs, so without JavaScript every activity shows. -->
+<form class="filter" hidden>
+  {groups.map((g) => (
+    <fieldset>
+      <legend>{g.legend}</legend>
+      {g.options.map(([value, label]) => (
+        <label><input type="radio" name={g.name} value={value} checked={value === ''} /> {label}</label>
+      ))}
+    </fieldset>
+  ))}
+  <p class="filter-status" role="status"></p>
+  <p class="filter-note">Half or full day is worked out from walking time there and back. Check it with the Bureau.</p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filter')!;
+  const status = form.querySelector('.filter-status')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.activity')];
+  form.hidden = false;
+
+  const apply = () => {
+    const data = new FormData(form);
+    const level = data.get('level') as string;
+    const day = data.get('day') as string;
+    let shown = 0;
+    let unrated = 0;
+    for (const card of cards) {
+      const levels = card.dataset.levels!.split(' ').filter(Boolean);
+      const okLevel = !level || levels.includes(level);
+      const okDay = !day || card.dataset.day === day;
+      card.hidden = !(okLevel && okDay);
+      if (!card.hidden) shown++;
+      else if ((level && !levels.length) || (day && !card.dataset.day)) unrated++;
+    }
+    status.textContent = `Showing ${shown} of ${cards.length} activities.` + (unrated ? ` ${unrated} not yet rated are hidden.` : '');
+  };
+  form.addEventListener('change', apply);
+  apply();
+
+  // A link to a hidden activity clears the filter first.
+  const reveal = () => {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.closest<HTMLElement>('.activity')?.hidden) { form.reset(); apply(); target.scrollIntoView(); }
+  };
+  addEventListener('hashchange', reveal);
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) reveal();
+  });
+</script>

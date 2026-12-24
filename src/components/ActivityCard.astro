@@ -12,7 +12,7 @@ const rows = [
   ['Campsite height', d.height], ['Best time', d.best],
 ].filter(([, value]) => value);
 ---
-<article class="activity">
+<article class="activity" data-levels={d.levels.join(' ')} data-day={d.day}>
   <p class="tiny" aria-hidden="true">No. {String(d.order).padStart(2, '0')}</p>
   <h2 id={entry.id}>{d.title}</h2>
   <ul class="badges">
