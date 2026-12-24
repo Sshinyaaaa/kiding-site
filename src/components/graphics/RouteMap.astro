@@ -1,0 +1,40 @@
+---
+import Graphic from './Graphic.astro';
+
+const stops = [
+  { y: 52, name: 'Kuching', notes: ['Start: 1.5 to 2 hours to Kiding'] },
+  { y: 152, name: '10th Mile', notes: ['Kota Padawan market and bazaar'] },
+  { y: 272, name: 'Kampung Abang', notes: ['Turn off Jalan Puncak Borneo;', 'park and pre-book a village 4WD'] },
+  { y: 390, name: 'SK Kambug', notes: ['Slope failed nearby,', 'December 2025: call first'] },
+  { y: 500, name: 'Kampung Kiding', notes: ['About 440 m up'] },
+];
+const x = [70, 110, 60, 105, 75];
+---
+<Graphic id="route-map">
+  <svg viewBox="0 0 360 560" role="img" aria-label="Route map, not to scale: Kuching, 10th Mile, Kampung Abang, SK Kambug, then Kampung Kiding. The road is steep and one lane after Kampung Abang.">
+    <rect x="0.5" y="0.5" width="359" height="559" fill="#f6f7f2" stroke="#d9bd84" />
+    <text x="348" y="22" text-anchor="end" font-size="12" font-weight="700">Not to scale</text>
+    <path d="M70 52C70 90 110 110 110 152S60 230 60 272" fill="none" stroke="#1f4a36" stroke-width="9" stroke-linecap="round" />
+    <path d="M60 272C60 320 115 330 105 390S75 450 75 500" fill="none" stroke="#b3261e" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round" />
+    {stops.map((s, i) => (
+      <g>
+        <circle cx={x[i]} cy={s.y} r={i === 4 ? 13 : 9} fill={i === 4 ? '#b3261e' : '#ffffff'} stroke="#1c261f" stroke-width="3" />
+        <text x="138" y={s.y - 3} font-size="16" font-weight="700">{s.name}</text>
+        {s.notes.map((n, j) => <text x="138" y={s.y + 14 + j * 15} font-size="12">{n}</text>)}
+      </g>
+    ))}
+    <g font-size="11">
+      <path d="M16 537h28" stroke="#1f4a36" stroke-width="8" />
+      <text x="52" y="541">Road from Kuching</text>
+      <path d="M180 537h28" stroke="#b3261e" stroke-width="5" stroke-dasharray="8 5" />
+      <text x="216" y="541">Steep, one lane</text>
+    </g>
+  </svg>
+  <ol slot="text">
+    <li>Kuching: the start. Allow 1.5 to 2 hours to Kiding.</li>
+    <li>10th Mile: Kota Padawan market and bazaar, on the way up.</li>
+    <li>Kampung Abang: turn off Jalan Puncak Borneo. Park and pre-book a village 4WD. From here the road is steep and one lane (20 to 30% gradients).</li>
+    <li>SK Kambug: a slope nearby failed in December 2025. Call before travelling.</li>
+    <li>Kampung Kiding: about 440 m up.</li>
+  </ol>
+</Graphic>

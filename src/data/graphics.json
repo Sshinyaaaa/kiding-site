@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route-map",
+    "title": "Route from Kuching to Kampung Kiding",
+    "sources": ["road-video", "darud-video", "road-upgrade", "bazaar"],
+    "caption": "[WRITE: caption for the route map | 1 sentence | turn at Kampung Abang; the last road is steep and narrow | PLAN.md 4.4]"
+  }
+]

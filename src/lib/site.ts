@@ -11,3 +11,5 @@ export const menu = [
   { path: 'local-cuisine/', label: 'Local Cuisine' },
   { path: 'visitor-information/', label: 'Visitor Information' },
 ];
+
+export const CREDIT = 'Original graphic, made with AI-assisted code (Claude Code)';

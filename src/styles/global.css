@@ -149,3 +149,12 @@ a[href^='tel:'] { white-space: nowrap; font-weight: 600; }
   .stack td::before { content: attr(data-label) ': '; font-weight: 700; font-size: 0.85rem; }
   .climate { font-size: 0.85rem; }
 }
+
+/* Graphics */
+.graphic { margin: 2rem 0; padding: 0; max-width: 40rem; }
+.graphic > h2, .graphic > h3, .graphic > h4 { margin: 0 0 0.75rem; font: 400 1.35rem/1.25 var(--serif); color: var(--forest); }
+.graphic svg.chart, .graphic > svg { display: block; width: 100%; max-width: 30rem; height: auto; font-family: var(--sans); fill: var(--ink); }
+.graphic details { margin-top: 0.75rem; }
+.graphic summary { cursor: pointer; font-weight: 600; padding: 0.25rem 0; }
+.graphic figcaption p { margin: 0.5rem 0 0; font-size: 0.95rem; }
+.graphic figcaption .credit { font-size: 0.8rem; }

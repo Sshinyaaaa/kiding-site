@@ -1,0 +1,23 @@
+---
+import graphics from '../../data/graphics.json';
+import sources from '../../data/sources.json';
+import { CREDIT } from '../../lib/site';
+
+interface Props { id: string; level?: 2 | 3 | 4 }
+const { id, level = 3 } = Astro.props;
+const g = graphics.find((x) => x.id === id)!;
+const used = g.sources.map((s) => sources.find((x) => x.id === s)!);
+const Heading = `h${level}` as 'h3';
+---
+<figure class="graphic" aria-labelledby={`${id}-title`}>
+  <Heading id={`${id}-title`}>{g.title}</Heading>
+  <slot />
+  <details>
+    <summary>Text version</summary>
+    <slot name="text" />
+  </details>
+  <figcaption>
+    <p>{g.caption}</p>
+    <p class="credit">{CREDIT}.{used.length > 0 && <> Data: {used.map((s, i) => <>{i > 0 && '; '}<a href={s.url}>{s.title}</a></>)}.</>}</p>
+  </figcaption>
+</figure>
