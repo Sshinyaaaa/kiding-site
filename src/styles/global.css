@@ -171,3 +171,18 @@ a[href^='tel:'] { white-space: nowrap; font-weight: 600; }
 .month-readout p { margin: 0; }
 .bar { fill: var(--forest); cursor: pointer; }
 .bar.on { fill: #b3261e; }
+
+.key { font-size: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.key-swatch { width: 2.5rem; margin: 0; }
+.hikes { list-style: none; margin: 0; padding: 0; }
+.hikes li { border-top: 1px solid var(--bamboo); padding: 0.75rem 0; max-width: none; }
+.hike-name { margin: 0 0 0.35rem; font-weight: 700; }
+.hikes dl { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.25rem 0.75rem; margin: 0; font-size: 0.9rem; }
+.hikes dt { font-weight: 600; }
+.hikes dd { margin: 0; }
+.track { display: block; position: relative; height: 0.7rem; margin: 0.2rem 0; }
+.track i { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; }
+.track .low { background: var(--forest); }
+.track .high { background: repeating-linear-gradient(135deg, var(--forest) 0 3px, var(--bamboo) 3px 6px); }
+.graphic table { font-size: 0.85rem; }
+@media (max-width: 40rem) { .graphic table th, .graphic table td { padding-inline: 0.3rem; font-size: 0.75rem; overflow-wrap: anywhere; } }

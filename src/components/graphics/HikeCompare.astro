@@ -1,0 +1,32 @@
+---
+import hikes from '../../data/hikes.json';
+import Graphic from './Graphic.astro';
+
+// Solid bar to the lowest figure, striped on to the highest.
+const bar = (range: number[] | null, max: number) => range && { low: (range[0] / max) * 100, high: (range[1] / max) * 100 };
+const rows = hikes.map((h) => ({ ...h, d: bar(h.km, 8), t: bar(h.hours, 4) }));
+---
+<Graphic id="hike-comparison">
+  <p class="key"><span class="track key-swatch"><i class="low" style="width:100%"></i></span> Lowest figure <span class="track key-swatch"><i class="high" style="width:100%"></i></span> Range up to the highest</p>
+  <ul class="hikes">
+    {rows.map((h) => (
+      <li>
+        <p class="hike-name"><a href={`#${h.id}`}>{h.name}</a></p>
+        <dl>
+          <dt>Distance</dt>
+          <dd>{h.d && <span class="track" aria-hidden="true"><i class="high" style={`width:${h.d.high}%`}></i><i class="low" style={`width:${h.d.low}%`}></i></span>}{h.distance}</dd>
+          <dt>Time</dt>
+          <dd>{h.t && <span class="track" aria-hidden="true"><i class="high" style={`width:${h.t.high}%`}></i><i class="low" style={`width:${h.t.low}%`}></i></span>}{h.time}</dd>
+          <dt>Difficulty</dt>
+          <dd>{h.difficulty}</dd>
+          <dt>Climb</dt>
+          <dd>{h.climb}</dd>
+        </dl>
+      </li>
+    ))}
+  </ul>
+  <table slot="text">
+    <thead><tr><th scope="col">Walk</th><th scope="col">Distance</th><th scope="col">Time</th><th scope="col">Difficulty</th><th scope="col">Climb</th></tr></thead>
+    <tbody>{rows.map((h) => (<tr><th scope="row">{h.name}</th><td>{h.distance}</td><td>{h.time}</td><td>{h.difficulty}</td><td>{h.climb}</td></tr>))}</tbody>
+  </table>
+</Graphic>

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "gareg-waterfall",
+    "name": "Gareg Waterfall",
+    "level": 2,
+    "difficulty": "Moderate",
+    "km": [
+      4,
+      5.1
+    ],
+    "distance": "4 to 5.1 km one way",
+    "hours": [
+      1.75,
+      3.5
+    ],
+    "time": "1 hour 45 minutes to 3.5 hours (sources count one way or both ways)",
+    "climb": "255 to 483 m (sources differ)"
+  },
+  {
+    "id": "darud-manung",
+    "name": "Darud Manung summit",
+    "level": 1,
+    "difficulty": "Easy to moderate",
+    "km": [
+      1.8,
+      1.8
+    ],
+    "distance": "About 1.8 km one way",
+    "hours": [
+      1.5,
+      2
+    ],
+    "time": "1.5 to 2 hours",
+    "climb": "About 400 m"
+  },
+  {
+    "id": "tanju-waterfall",
+    "name": "Tanju Waterfall",
+    "level": 3,
+    "difficulty": "Hard",
+    "km": [
+      5,
+      7.5
+    ],
+    "distance": "5 to 7.5 km one way",
+    "hours": [
+      2.25,
+      3.5
+    ],
+    "time": "2 hours 15 minutes to 3.5 hours",
+    "climb": "Ask the Bureau"
+  },
+  {
+    "id": "janam-waterfall",
+    "name": "Janam Waterfall",
+    "level": 0,
+    "difficulty": "Ask the Bureau",
+    "km": null,
+    "distance": "Ask the Bureau",
+    "hours": [
+      1.5,
+      1.5
+    ],
+    "time": "About 1.5 hours",
+    "climb": "Ask the Bureau"
+  },
+  {
+    "id": "bung-kehtek",
+    "name": "Camp at Bung Kehtek",
+    "level": 0,
+    "difficulty": "Short but uphill",
+    "km": [
+      1,
+      1
+    ],
+    "distance": "About 1 km one way",
+    "hours": [
+      0.5,
+      0.5
+    ],
+    "time": "About 30 minutes",
+    "climb": "Ask the Bureau"
+  },
+  {
+    "id": "old-village-path",
+    "name": "Old village path",
+    "level": 0,
+    "difficulty": "Ask the Bureau",
+    "km": [
+      3,
+      3
+    ],
+    "distance": "3 km",
+    "hours": [
+      1.5,
+      2
+    ],
+    "time": "1.5 to 2 hours",
+    "climb": "Ask the Bureau"
+  }
+]

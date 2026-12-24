@@ -26,5 +26,19 @@
       "homestay"
     ],
     "caption": "[WRITE: caption for the bamboo cutaway | 1 sentence | chicken is cooked inside bamboo; visitors can cook it with their hosts | PLAN.md 4.3]"
+  },
+  {
+    "id": "hike-comparison",
+    "title": "Distance, time and difficulty of the walks",
+    "sources": [
+      "wikiloc",
+      "wilson-2020",
+      "homestay",
+      "darud-video",
+      "tanju-video",
+      "campsite",
+      "wilson-2015"
+    ],
+    "caption": "[WRITE: caption for the hike comparison | 1 sentence | help a visitor choose a walk; sources differ, so check with the Bureau | your own]"
   }
 ]
