@@ -82,5 +82,10 @@
         23
       ]
     }
-  ]
+  ],
+  "notes": {
+    "driest": "[WRITE: travel note for the driest months | 1 sentence | June to August have the least rain in Kuching | PLAN.md 4.4]",
+    "wettest": "[WRITE: travel note for the wettest months | 1 sentence | December to February have the most rain; trails can be muddy and rivers high | PLAN.md 4.4]",
+    "between": "[WRITE: travel note for the other months | 1 sentence | rain is between the driest and wettest months | PLAN.md 4.4]"
+  }
 }

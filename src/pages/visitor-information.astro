@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ClimateChart from '../components/graphics/ClimateChart.astro';
 import RouteMap from '../components/graphics/RouteMap.astro';
 import Base from '../layouts/Base.astro';
 import contacts from '../data/contacts.json';
@@ -41,6 +42,8 @@ const link = (id?: string) => sources.find((s) => s.id === id);
           </table>
         </div>
       )}
+
+      {data.table === 'climate' && <ClimateChart />}
 
       {data.table === 'climate' && (
         <table class="climate">

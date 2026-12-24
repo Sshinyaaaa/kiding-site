@@ -2,7 +2,20 @@
   {
     "id": "route-map",
     "title": "Route from Kuching to Kampung Kiding",
-    "sources": ["road-video", "darud-video", "road-upgrade", "bazaar"],
+    "sources": [
+      "road-video",
+      "darud-video",
+      "road-upgrade",
+      "bazaar"
+    ],
     "caption": "[WRITE: caption for the route map | 1 sentence | turn at Kampung Abang; the last road is steep and narrow | PLAN.md 4.4]"
+  },
+  {
+    "id": "climate-chart",
+    "title": "Rain and temperature by month",
+    "sources": [
+      "climate"
+    ],
+    "caption": "[WRITE: caption for the climate chart | 1 sentence | Kuching averages; driest June to August, wettest December to February | PLAN.md 4.4]"
   }
 ]
