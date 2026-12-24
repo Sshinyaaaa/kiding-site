@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro';
 import contacts from '../data/contacts.json';
 import climate from '../data/climate.json';
 import sources from '../data/sources.json';
-import { url } from '../lib/site';
+import { slug, url } from '../lib/site';
 
 const entries = (await getCollection('visitor')).sort((a, b) => a.data.order - b.data.order);
 const sections = await Promise.all(entries.map(async (e) => ({ ...e, Content: (await render(e)).Content })));
@@ -32,7 +32,7 @@ const link = (id?: string) => sources.find((s) => s.id === id);
             <thead><tr><th>Service</th><th>Number</th><th>Source</th><th>Still to check</th></tr></thead>
             <tbody>
               {contacts.emergency.map((c) => (
-                <tr>
+                <tr id={slug(c.name)}>
                   <td data-label="Service">{c.name}</td>
                   <td data-label="Number">{c.tel ? <a href={`tel:${c.tel}`}>{c.phone}</a> : c.phone}</td>
                   <td data-label="Source">{link(c.source) ? <a href={link(c.source)!.url}>{link(c.source)!.title}</a> : 'National number'}</td>
@@ -62,7 +62,7 @@ const link = (id?: string) => sources.find((s) => s.id === id);
             <thead><tr><th>Contact</th><th>Phone</th><th>Hours</th><th>Still to check</th></tr></thead>
             <tbody>
               {contacts.centres.map((c) => (
-                <tr>
+                <tr id={slug(c.name)}>
                   <td data-label="Name">{c.name}</td>
                   <td data-label="Phone">{c.tel ? <a href={`tel:${c.tel}`}>{c.phone}</a> : c.phone}</td>
                   <td data-label="Hours">{'hours' in c ? c.hours : ''}</td>

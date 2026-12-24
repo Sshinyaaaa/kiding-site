@@ -11,6 +11,11 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
         <li><a href={url(item.path)} aria-current={here === url(item.path) ? 'page' : undefined}>{item.label}</a></li>
       ))}
     </ul>
+    <form class="search" role="search" action={url('search/')}>
+      <label for="site-search" class="sr">Search the site</label>
+      <input id="site-search" type="search" name="q" placeholder="Search" />
+      <button type="submit">Search</button>
+    </form>
   </nav>
 </header>
 

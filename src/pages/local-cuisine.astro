@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Terms from '../components/Terms.astro';
 import eating from '../data/eating.json';
 import DishCard from '../components/DishCard.astro';
-import { url } from '../lib/site';
+import { slug, url } from '../lib/site';
 
 const dishes = (await getCollection('dishes')).sort((a, b) => a.data.order - b.data.order);
 const jumps = [
@@ -23,7 +23,7 @@ const jumps = [
   <h2 id="where-to-eat">Where to eat</h2>
   {eating.map((e) => (
     <article class="entry">
-      <h3>{e.name}</h3>
+      <h3 id={slug(e.name)}>{e.name}</h3>
       <dl class="pairs">
         <dt>Type</dt><dd><Terms text={e.type} /></dd>
         <dt>Address</dt><dd>{e.address}</dd>

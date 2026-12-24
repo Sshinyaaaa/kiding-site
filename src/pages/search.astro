@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import contacts from '../data/contacts.json';
+import eating from '../data/eating.json';
+import { slug, url } from '../lib/site';
+
+type Item = { label: string; page: string; href: string; words?: string };
+const clean = (s: string) => s.replace(/\[(CHECK|WRITE):[^\]]*\]/g, '').replaceAll('*', '');
+const sorted = <T extends { data: { order: number } }>(list: T[]) => list.sort((a, b) => a.data.order - b.data.order);
+
+const about = await render((await getCollection('pages')).find((p) => p.id === 'about')!);
+const visitor = sorted(await getCollection('visitor'));
+const activities = sorted(await getCollection('activities'));
+const dishes = sorted(await getCollection('dishes'));
+const at = (page: string, path: string, list: [string, string][]): Item[] =>
+  list.map(([id, label]) => ({ page, label, href: url(`${path}#${id}`) }));
+
+const groups: { title: string; items: Item[] }[] = [
+  { title: 'Pages and headings', items: [
+    ...[['', 'Home'], ['about/', 'About the Destination'], ['things-to-do/', 'Things to Do'], ['local-cuisine/', 'Local Cuisine'], ['visitor-information/', 'Visitor Information'], ['credits/', 'Credits and Sources']]
+      .map(([path, label]) => ({ label, page: 'Page', href: url(path) })),
+    ...at('Home', '', [['reasons', 'Three reasons to come'], ['before-you-go', 'Before you go']]),
+    ...at('About the Destination', 'about/', about.headings.filter((h) => h.depth === 2).map((h) => [h.slug, h.text])),
+    ...at('Things to Do', 'things-to-do/', [['compare', 'Compare the walks']]),
+    ...at('Local Cuisine', 'local-cuisine/', [['dishes', 'Dishes'], ['where-to-eat', 'Where to eat']]),
+    ...at('Visitor Information', 'visitor-information/', [...visitor.map((v) => [v.id, v.data.title] as [string, string]), ['packing-list', 'Packing list']]),
+  ] },
+  { title: 'Activities', items: activities.map((a) => ({
+    page: 'Things to Do', label: a.data.title, href: url(`things-to-do/#${a.id}`),
+    words: clean([a.data.difficulty, a.data.distance, a.data.time, a.data.cost, a.data.best, ...a.data.levels].join(' ')),
+  })) },
+  { title: 'Dishes and places to eat', items: [
+    ...dishes.map((d) => ({ page: 'Dish', label: d.data.title, href: url(`local-cuisine/#${d.id}`), words: d.id.replaceAll('-', ' ') })),
+    ...eating.map((e) => ({ page: clean(e.type), label: e.name, href: url(`local-cuisine/#${slug(e.name)}`), words: clean(`${e.address} ${e.dishes}`) })),
+  ] },
+  { title: 'Contacts', items: [...contacts.emergency, ...contacts.centres].map((c) => ({
+    page: clean(c.phone), label: c.name, href: url(`visitor-information/#${slug(c.name)}`),
+    words: `${clean(c.phone).replace(/[- ]/g, '')} phone emergency`,
+  })) },
+];
+---
+<Base title="Search">
+  <p><label for="q">Search headings, activities, dishes and contacts</label><br /><input id="q" class="search-box" type="search" autocomplete="off" /></p>
+  <p id="count" role="status"></p>
+  {groups.map((g) => (
+    <section class="results">
+      <h2>{g.title}</h2>
+      <ul>
+        {g.items.map((i) => (
+          <li data-text={`${i.label} ${i.page} ${i.words ?? ''}`.toLowerCase()}><a href={i.href}>{i.label}</a> <span>{i.page}</span></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<script>
+  const box = document.querySelector<HTMLInputElement>('#q')!;
+  const count = document.querySelector('#count')!;
+  const sections = document.querySelectorAll<HTMLElement>('.results');
+  const run = () => {
+    const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let total = 0;
+    for (const s of sections) {
+      let here = 0;
+      for (const li of s.querySelectorAll('li')) {
+        li.hidden = !words.every((w) => li.dataset.text!.includes(w));
+        if (!li.hidden) here++;
+      }
+      s.hidden = here === 0;
+      total += here;
+    }
+    count.textContent = words.length ? `${total} result${total === 1 ? '' : 's'}${total ? '' : '. Try a shorter word.'}` : '';
+  };
+  box.value = new URLSearchParams(location.search).get('q') ?? '';
+  box.addEventListener('input', run);
+  run();
+</script>

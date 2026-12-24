@@ -13,3 +13,6 @@ export const menu = [
 ];
 
 export const CREDIT = 'Original graphic, made with AI-assisted code (Claude Code)';
+
+/** Anchor id from a name, for contacts and places. */
+export const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
