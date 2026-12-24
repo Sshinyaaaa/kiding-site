@@ -1,0 +1,29 @@
+---
+import 'leaflet/dist/leaflet.css';
+import Graphic from './Graphic.astro';
+
+// The only point with a checked source (UNIMAS study; PLAN.md section 5).
+const lat = 1.1986;
+const lng = 110.2159;
+---
+<Graphic id="village-map">
+  <div class="village-map" data-lat={lat} data-lng={lng} role="region" aria-label="Map showing Kampung Kiding. Arrow keys move it; plus and minus zoom."></div>
+  <div slot="text">
+    <p>Kampung Kiding is at {lat}° N, {lng}° E, in Ulu Padawan near the Kalimantan border.</p>
+    <p><a href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=13/${lat}/${lng}`}>Open this point on OpenStreetMap</a></p>
+  </div>
+</Graphic>
+
+<script>
+  import L from 'leaflet';
+
+  const el = document.querySelector<HTMLElement>('.village-map')!;
+  const at: [number, number] = [Number(el.dataset.lat), Number(el.dataset.lng)];
+  const map = L.map(el, { scrollWheelZoom: false }).setView(at, 11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 17,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+  const icon = L.divIcon({ className: 'pin', iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14] });
+  L.marker(at, { icon, title: 'Kampung Kiding', alt: 'Kampung Kiding', keyboard: true }).addTo(map).bindPopup('Kampung Kiding, about 440 m up');
+</script>

@@ -200,3 +200,6 @@ a[href^='tel:'] { white-space: nowrap; font-weight: 600; }
 .filter p { margin: 0.25rem 0 0; }
 .filter-status { font-weight: 600; }
 .filter-note { font-size: 0.85rem; }
+
+.village-map { height: 20rem; max-width: 30rem; border: 2px solid var(--ink); isolation: isolate; }
+.pin { background: var(--pepper); border: 4px solid var(--white); border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); }

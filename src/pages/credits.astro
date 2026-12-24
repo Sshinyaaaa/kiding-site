@@ -9,7 +9,7 @@ import { CREDIT, url } from '../lib/site';
   <h2 id="graphics">Graphics</h2>
   <ul>
     {graphics.map((g) => (
-      <li>{g.title}. {CREDIT}.{g.sources.length > 0 ? <> Data: {g.sources.map((id, i) => { const s = sources.find((x) => x.id === id)!; return <>{i > 0 && '; '}<a href={s.url}>{s.title}</a></>; })}.</> : ' No outside data.'}</li>
+      <li>{g.title}. {CREDIT}.{g.sources.length > 0 ? <> Data: {g.sources.map((id, i) => { const s = sources.find((x) => x.id === id)!; return <>{i > 0 && '; '}<a href={s.url}>{s.title}</a></>; })}.</> : ' No outside data.'}{'extra' in g && <> {g.extra}.</>}</li>
     ))}
   </ul>
 

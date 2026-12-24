@@ -18,6 +18,6 @@ const Heading = `h${level}` as 'h3';
   </details>
   <figcaption>
     <p>{g.caption}</p>
-    <p class="credit">{CREDIT}.{used.length > 0 && <> Data: {used.map((s, i) => <>{i > 0 && '; '}<a href={s.url}>{s.title}</a></>)}.</>}</p>
+    <p class="credit">{CREDIT}.{used.length > 0 && <> Data: {used.map((s, i) => <>{i > 0 && '; '}<a href={s.url}>{s.title}</a></>)}.</>}{'extra' in g && <> {g.extra}.</>}</p>
   </figcaption>
 </figure>

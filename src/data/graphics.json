@@ -46,5 +46,14 @@
     "title": "Key to the trail icons",
     "sources": [],
     "caption": "[WRITE: caption for the icon key | 1 sentence | what the icons on this page mean | your own]"
+  },
+  {
+    "id": "village-map",
+    "title": "Where Kampung Kiding is",
+    "sources": [
+      "unimas"
+    ],
+    "caption": "[WRITE: caption for the map | 1 sentence | the village, near the Kalimantan border | PLAN.md 4.1]",
+    "extra": "Map tiles © OpenStreetMap contributors"
   }
 ]
